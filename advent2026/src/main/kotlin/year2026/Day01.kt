@@ -4,19 +4,24 @@ import adventday.AdventDay
 import adventday.InputRepresentation
 
 object Day01 : AdventDay(2026, 1, "") {
-    override fun part1(input: InputRepresentation): Long {
-        val ids = input.lines.map(String::toLong)
-        val counts = ids.groupBy { it }.mapValues { it.value.size }
-        val sorted = counts.entries.sortedByDescending { it.value }.take(3)
-        return sorted.fold(1L) { cur, it -> it.key * cur  }
-    }
+    private fun InputRepresentation.asCountedMap(): Map<Long, Int> =
+        lines.map(String::toLong)
+            .groupBy { it }
+            .mapValues { it.value.size }
 
-    override fun part2(input: InputRepresentation): Long {
-        val ids = input.lines.map(String::toLong)
-        val counts = ids.groupBy { it }.mapValues { it.value.size }
-        val sorted = counts.entries.sortedBy { it.value }.take(3)
-        return sorted.fold(1L) { cur, it -> it.key * cur  }
-    }
+    override fun part1(input: InputRepresentation): Long =
+        input.asCountedMap()
+            .entries
+            .sortedByDescending { it.value }
+            .take(3)
+            .fold(1L) { a, b -> a * b.key }
+
+    override fun part2(input: InputRepresentation): Long =
+        input.asCountedMap()
+            .entries
+            .sortedBy { it.value }
+            .take(3)
+            .fold(1L) { a, b -> a * b.key }
 }
 
 fun main() = Day01.run()
