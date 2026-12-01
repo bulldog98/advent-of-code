@@ -8,4 +8,7 @@ class Day01Test {
 
     @Test
     fun part1() = assertEquals(186276L, day.testPart1())
+
+    @Test
+    fun part2() = assertEquals(193050L, day.testPart2())
 }
