@@ -8,4 +8,10 @@ class Day02Test {
 
     @Test
     fun part1() = assertEquals(16L, day.testPart1())
+
+    @Test
+    fun part2_1() = assertEquals(32L, day.testPart2("part2_program1"))
+
+    @Test
+    fun part2_2() = assertEquals(33L, day.testPart2("part2_program2"))
 }
