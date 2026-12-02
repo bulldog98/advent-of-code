@@ -3,7 +3,7 @@ package year2026
 import adventday.AdventDay
 import adventday.InputRepresentation
 
-object Day01 : AdventDay(2026, 1, "") {
+object Day01 : AdventDay(2026, 1, "Dusty Shed") {
     private fun InputRepresentation.asCountedMap(): Map<Long, Int> =
         lines.map(String::toLong)
             .groupBy { it }
