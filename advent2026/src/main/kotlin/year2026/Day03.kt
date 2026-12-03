@@ -9,6 +9,18 @@ object Day03 : AdventDay(2026, 3, "Foggy Forest") {
         .getOrNull(point.y.toInt())
         ?.getOrNull(point.x.toInt()) == '#'
 
+    private inline fun InputRepresentation.forAllTrees(function: (Point2D) -> Unit) {
+        val maxY = lines.size - 1
+        val maxX = lines.first().length - 1
+        for (x in 0..maxX) {
+            for (y in 0..maxY) {
+                val point = Point2D(x, y)
+                if (point !in this) continue
+                function(point)
+            }
+        }
+    }
+
     private fun Point2D.asNormalizedSquare(other: Point2D): Set<Point2D> = when {
         this == other -> error("points have to different")
         else -> {
@@ -19,39 +31,28 @@ object Day03 : AdventDay(2026, 3, "Foggy Forest") {
     }
 
     override fun part1(input: InputRepresentation): Long = sequence {
-        val maxY = input.lines.size - 1
         val maxX = input.lines.first().length - 1
-        for (x in 0..maxX) {
-            for (y in 0..maxY) {
-                if (Point2D(x, y) in input) {
-                    for (x2 in x + 1..maxX) {
-                        val sideLength = x2 - x
-                        val upperRight = Point2D(x2, y)
-                        val downLeft = Point2D(x, y + sideLength)
-                        val upperLeft = Point2D(x2, y + sideLength)
-                        if (upperRight in input && downLeft in input && upperLeft in input) {
-                            yield(1L)
-                        }
-                    }
+        input.forAllTrees {
+            val x = it.x
+            val y = it.y
+            for (x2 in x + 1..maxX) {
+                val sideLength = x2 - x
+                val upperRight = Point2D(x2, y)
+                val downLeft = Point2D(x, y + sideLength)
+                val upperLeft = Point2D(x2, y + sideLength)
+                if (upperRight in input && downLeft in input && upperLeft in input) {
+                    yield(1L)
                 }
             }
         }
     }.sum()
 
     override fun part2(input: InputRepresentation): Long = sequence {
-        val maxY = input.lines.size - 1
-        val maxX = input.lines.first().length - 1
-        for (x in 0..maxX) {
-            for (y in 0..maxY) {
-                val p1 = Point2D(x, y)
-                if (p1 !in input) continue
-                for (x2 in 0..maxX) {
-                    for (y2 in 0..maxY) {
-                        val p2 = Point2D(x2, y2)
-                        if (p2 !in input || p1 == p2) continue
-                        if (p1.asNormalizedSquare(p2).all { it in input }) {
-                            yield(1L)
-                        }
+        input.forAllTrees { p1 ->
+            input.forAllTrees { p2 ->
+                if (p1 != p2) {
+                    if (p1.asNormalizedSquare(p2).all { it in input }) {
+                        yield(1L)
                     }
                 }
             }
