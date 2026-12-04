@@ -10,13 +10,29 @@ private fun String.exactlyPositionsLit(vararg positions: Int) =
             this[it] == ' '
     }
 
+// G, I, O, P, S and Y from https://github.com/bsoyka/advent-of-code-ocr/blob/main/src/advent_of_code_ocr/characters.py
 /**
  * assume 6 height and 4 wide
  */
 private fun List<String>.extractCharacterFromSegment(): Char {
     assert(size == 6) { "segment must be 6 tall" }
-    assert(all { it.length == 4 }) { "segment must be 4 wide" }
+    assert(listOf(3,4).any { length -> all { it.length == length }}) { "segment must be 3 or 4 wide" }
     val (firstLine, secondLine, thirdLine, fourthLine, fifthLine, lastLine) = this
+
+    // only I is 3 wide
+    if (firstLine.length == 3) {
+        //<editor-fold desc="check if it is a I">
+        if (firstLine.exactlyPositionsLit(0, 1, 2) &&
+            secondLine.exactlyPositionsLit(1) &&
+            thirdLine == secondLine &&
+            fourthLine == secondLine &&
+            fifthLine == secondLine &&
+            lastLine == firstLine) {
+            return 'I'
+        }
+        //</editor-fold>
+        return '?'
+    }
 
     when {
         // last row is lit -> E, L, Z
@@ -49,7 +65,7 @@ private fun List<String>.extractCharacterFromSegment(): Char {
             }
             //</editor-fold>
         }
-        // last row nearly lit -> B
+        // last row nearly lit -> B, S
         lastLine.exactlyPositionsLit(0, 1, 2) -> {
             //<editor-fold desc="check if it is a B">
             if (firstLine == lastLine &&
@@ -58,6 +74,15 @@ private fun List<String>.extractCharacterFromSegment(): Char {
                 fourthLine == secondLine &&
                 fifthLine == secondLine) {
                 return 'B'
+            }
+            //</editor-fold>
+            //<editor-fold desc="check if it is a S">
+            if (firstLine.exactlyPositionsLit(1, 2, 3) &&
+                secondLine.exactlyPositionsLit(0) &&
+                thirdLine == secondLine &&
+                fourthLine.exactlyPositionsLit(1, 2) &&
+                fifthLine.exactlyPositionsLit(3)) {
+                return 'S'
             }
             //</editor-fold>
         }
@@ -100,7 +125,7 @@ private fun List<String>.extractCharacterFromSegment(): Char {
             }
             //</editor-fold>
         }
-        // last row middle lit -> C, J, U
+        // last row middle lit -> C, J, U, O
         lastLine.exactlyPositionsLit(1, 2) -> {
             //<editor-fold desc="check if it is a C">
             if (firstLine == lastLine &&
@@ -129,8 +154,17 @@ private fun List<String>.extractCharacterFromSegment(): Char {
                 return 'U'
             }
             //</editor-fold>
+            //<editor-fold desc="check if it is a O">
+            if (firstLine == last() &&
+                secondLine.exactlyPositionsLit(0, 3) &&
+                thirdLine == secondLine &&
+                fourthLine == secondLine &&
+                fifthLine == secondLine) {
+                return 'O'
+            }
+            //</editor-fold>
         }
-        // last row only first pixel lit -> F
+        // last row only first pixel lit -> F, P
         lastLine.exactlyPositionsLit(0) -> {
             //<editor-fold desc="check if it is a F">
             if (firstLine.exactlyPositionsLit(0, 1, 2, 3) &&
@@ -139,6 +173,39 @@ private fun List<String>.extractCharacterFromSegment(): Char {
                 fourthLine == lastLine &&
                 fifthLine == lastLine) {
                 return 'F'
+            }
+            //</editor-fold>
+            //<editor-fold desc="check if it is a P">
+            if (firstLine.exactlyPositionsLit(0, 1, 2) &&
+                secondLine.exactlyPositionsLit(0, 3) &&
+                thirdLine == secondLine &&
+                fourthLine == firstLine &&
+                fifthLine == lastLine) {
+                return 'P'
+            }
+            //</editor-fold>
+        }
+        // last row only first pixel unlit -> G
+        lastLine.exactlyPositionsLit(1, 2, 3) -> {
+            //<editor-fold desc="check if it is a G">
+            if (firstLine.exactlyPositionsLit(1, 2) &&
+                secondLine.exactlyPositionsLit(0, 3) &&
+                thirdLine.exactlyPositionsLit(0) &&
+                fourthLine.exactlyPositionsLit(0, 2, 3) &&
+                fifthLine == secondLine) {
+                return 'G'
+            }
+            //</editor-fold>
+        }
+        // last row only second last pixel lit -> Y
+        lastLine.exactlyPositionsLit(2) -> {
+            //<editor-fold desc="check if it is a Y">
+            if (firstLine.exactlyPositionsLit(0) &&
+                secondLine == firstLine &&
+                thirdLine.exactlyPositionsLit(1, 3) &&
+                fourthLine == lastLine &&
+                fifthLine == lastLine) {
+                return 'Y'
             }
             //</editor-fold>
         }
@@ -178,7 +245,10 @@ fun String.extractTextFromSegmentDisplay(): String {
     }
     groups += start..previous
 
-    require(groups.all { it.sumOf { 1 } == 4 }) { "All segment characters are 4 pixels wide" }
+    require(groups.all {
+        val size = it.sumOf { 1 }
+        size == 4 || size == 3
+    }) { "All segment characters are 3 or 4 pixels wide" }
 
     return groups.joinToString("") { range ->
         val glyph = rows.map { row ->
