@@ -6,8 +6,8 @@ import adventday.InputRepresentation
 object Day01 : AdventDay(2026, 1, "Dusty Shed") {
     private fun InputRepresentation.asCountedMap(): Map<Long, Int> =
         lines.map(String::toLong)
-            .groupBy { it }
-            .mapValues { it.value.size }
+            .groupingBy { it }
+            .eachCount()
 
     override fun part1(input: InputRepresentation): Long =
         input.asCountedMap()
