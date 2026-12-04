@@ -2,6 +2,7 @@ package year2022
 
 import adventday.AdventDay
 import adventday.InputRepresentation
+import utils.string.extractTextFromSegmentDisplay
 import kotlin.math.absoluteValue
 
 class Day10 : AdventDay(2022, 10, "Cathode-Ray Tube") {
@@ -82,6 +83,11 @@ class Day10 : AdventDay(2022, 10, "Cathode-Ray Tube") {
         }
         return screen.toString()
     }
+
+    override fun part2DisplayModification(part2Output: Any): Any =
+        (part2Output as? String)?.replace('#', '*')
+            ?.replace('.', ' ')
+            ?.extractTextFromSegmentDisplay() ?: error("cannot happen")
 }
 
 fun main() = Day10().run()

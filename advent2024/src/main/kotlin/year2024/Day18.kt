@@ -44,16 +44,17 @@ class Day18(
         return input.lines.map { it: String -> it.toAllLongs().toList() }.map { Point2D(it[0], it[1]) }.take(bytesForPart1).costForTravelToEndPoint()
     }
 
-    override fun part2(input: InputRepresentation): String {
+    override fun part2(input: InputRepresentation): Point2D {
         val bytesToCorrupt = input.lines.map { it: String -> it.toAllLongs().toList() }.map { Point2D(it[0], it[1]) }
         // search backwards, since it's nearer the end
         val indexOfBlockingByte = (bytesForPart1..<bytesToCorrupt.size).binarySearch {
             bytesToCorrupt.take(it).costForTravelToEndPoint() != Long.MAX_VALUE
         }.first
-        return bytesToCorrupt[indexOfBlockingByte].let {
-            "${it.x},${it.y}"
-        }
+        return bytesToCorrupt[indexOfBlockingByte]
     }
+
+    override fun part2DisplayModification(part2Output: Any): String =
+        (part2Output as? Point2D)?.let { "${it.x},${it.y}" } ?: error("Not a Point2D")
 }
 
 fun main() = Day18(70, 1024).run()

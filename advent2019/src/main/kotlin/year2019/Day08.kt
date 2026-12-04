@@ -3,6 +3,7 @@ package year2019
 import Point2D
 import adventday.AdventDay
 import adventday.InputRepresentation
+import utils.string.extractTextFromSegmentDisplay
 
 class Day08(
     private val width: Int,
@@ -49,6 +50,13 @@ class Day08(
 
         // have to squint at the output to see the chars that they represent
         return result
+    }
+
+    override fun part2DisplayModification(part2Output: Any): Any {
+        return (part2Output as? String)
+            ?.replace('0', ' ')
+            ?.replace( '1', '*')
+            ?.extractTextFromSegmentDisplay() ?: error("cannot happen")
     }
 }
 

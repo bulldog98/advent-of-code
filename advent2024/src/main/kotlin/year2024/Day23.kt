@@ -44,10 +44,12 @@ object Day23 : AdventDay(2024, 23, "LAN Party") {
         .findDirectlyConnectedGroupOfSize(3)
         .count { it.any { com -> com.startsWith('t') } }.toLong()
 
-    override fun part2(input: InputRepresentation): String = ComputerNetwork.parse(input)
+    override fun part2(input: InputRepresentation): List<String> = ComputerNetwork.parse(input)
         .findLargestDirectConnectedGroup()
         .sorted()
-        .joinToString(",")
+
+    override fun part2DisplayModification(part2Output: Any): String =
+        (part2Output as? List<*>)?.joinToString(",") ?: error("was not a list")
 }
 
 fun main() = Day23.run()

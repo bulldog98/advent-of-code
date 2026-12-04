@@ -10,5 +10,5 @@ class Day23Test {
     fun part1() = assertEquals(7L, day.testPart1())
 
     @Test
-    fun part2() = assertEquals("co,de,ka,ta", day.testPart2())
+    fun part2() = assertEquals(listOf("co","de","ka","ta"), day.testPart2())
 }

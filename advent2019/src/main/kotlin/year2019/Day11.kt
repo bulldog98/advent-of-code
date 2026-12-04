@@ -4,6 +4,7 @@ import Point2D
 import adventday.AdventDay
 import adventday.InputRepresentation
 import kotlinx.coroutines.runBlocking
+import utils.string.extractTextFromSegmentDisplay
 import year2019.computer.IntComputer
 
 object Day11: AdventDay(2019, 11, "Space Police") {
@@ -78,6 +79,10 @@ object Day11: AdventDay(2019, 11, "Space Police") {
             }
         }
         res
+    }
+
+    override fun part2DisplayModification(part2Output: Any): String {
+        return (part2Output as? String)?.extractTextFromSegmentDisplay() ?: error("cannot happen")
     }
 }
 

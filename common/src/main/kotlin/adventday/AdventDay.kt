@@ -13,9 +13,11 @@ abstract class AdventDay(val year: Int, val day: Int, val title: String) {
             println("Part 1 solution: $value took $time")
         }
         measureTimedValue { part2(inputFiles.inputFile) }.let { (value, time) ->
-            println("Part 2 solution: $value took $time")
+            println("Part 2 solution: ${part2DisplayModification(value)} took $time")
         }
     }
+
+    open fun part2DisplayModification(part2Output: Any): Any = part2Output
 
     fun testPart1(exampleSuffix: String = "test") = part1(inputFiles.getFileWithSuffix(exampleSuffix))
     fun testPart2(exampleSuffix: String = "test") = part2(inputFiles.getFileWithSuffix(exampleSuffix))

@@ -43,7 +43,7 @@ object Day24 : AdventDay(2024, 24, "Crossed Wires") {
             }.toLong(2)
         }
 
-    override fun part2(input: InputRepresentation): String {
+    override fun part2(input: InputRepresentation): List<String> {
         val initialComputations = input.asTwoBlocks().second.lines.map { it: String -> ComputationTree.pares(it) }
         val maxBit = initialComputations.filter { it.variableName.startsWith('z') }
             .maxOf { it.variableName.drop(1).toInt() } - 1
@@ -71,8 +71,11 @@ object Day24 : AdventDay(2024, 24, "Crossed Wires") {
                 zComputations = completedComputations.filter { it.variableName.startsWith('z') }
             }
         }
-        return exchanging.flatMap { listOf(it.first, it.second) }.sorted().joinToString(",")
+        return exchanging.flatMap { listOf(it.first, it.second) }.sorted()
     }
+
+    override fun part2DisplayModification(part2Output: Any): String =
+        (part2Output as? List<*>)?.joinToString(",") ?: error("was not a list")
 }
 
 fun main() = Day24.run()

@@ -14,7 +14,7 @@ class Day24Test {
     @Nested
     inner class Part2 {
         @Test
-        fun `no swaps needed`() = assertEquals("", day.part2(
+        fun `no swaps needed`() = assertEquals(emptyList<String>(), day.part2(
             InputRepresentation("""
             x00: 0
             y00: 0
@@ -32,7 +32,7 @@ class Day24Test {
         ))
 
         @Test
-        fun `one swaps needed`() = assertEquals("c00,z00", day.part2(
+        fun `one swaps needed`() = assertEquals(listOf("c00" ,"z00"), day.part2(
             InputRepresentation("""
             x00: 0
             y00: 0
