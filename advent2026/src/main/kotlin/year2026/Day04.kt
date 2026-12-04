@@ -1,6 +1,5 @@
 package year2026
 
-import NotYetImplemented
 import adventday.AdventDay
 import adventday.InputRepresentation
 
@@ -29,13 +28,20 @@ object Day04 : AdventDay(2026, 4, "Perilous Pier") {
             return this.minimalPrintInstruction(constructedInstruction.map { "$it${this[instructionToPosition]}" }, instructionToPosition + 1)
         return this.minimalPrintInstruction(constructedInstruction.flatMap { prefix -> COLORS.map { "$prefix$it" } }, instructionToPosition + 1)
     }
-    private val enumerateInstructions: Sequence<String> = sequence {
-        COLORS.forEach { color -> yield(color.toString()) }
-        enumerateInstructions.forEach { instruction ->
-            COLORS.forEach { color ->
-                yield("$color$instruction")
-            }
-        }
+
+    private fun List<String>.commonSymbolAt(pos: Int): Char? {
+        val chars = this.map { it.getOrNull(pos) ?: '?' }
+        if (chars.all { it == '?' }) return '?'
+        val potentialChar = chars.first { it != '?' }
+        if (chars.all { it == '?' || it == potentialChar })
+            return potentialChar
+        return null
+    }
+
+    private fun List<String>.printInstruction(): List<String> {
+        val instruction = this.first().mapIndexed { index, _ -> this.commonSymbolAt(index) }
+        if (instruction.any { it == null }) return emptyList()
+        return listOf(instruction.joinToString("").replace("?", "r"))
     }
 
     override fun part1(input: InputRepresentation): Long = input
@@ -46,8 +52,19 @@ object Day04 : AdventDay(2026, 4, "Perilous Pier") {
             it.minOf { it.length.toLong() }
         }
 
-    override fun part2(input: InputRepresentation): Any =
-        NotYetImplemented
+    override fun part2(input: InputRepresentation): Long {
+        val barcode = input.lineSequence.joinToString("")
+        var length = 1L
+        while (length < barcode.length) {
+            val parts = barcode.chunked(length.toInt())
+            val results = parts.printInstruction()
+            if (results.isNotEmpty()) {
+                return results.minOf { it.length.toLong() }
+            }
+            length++
+        }
+        return length
+    }
 }
 
 fun main() = Day04.run()
