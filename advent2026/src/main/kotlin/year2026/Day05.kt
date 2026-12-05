@@ -4,7 +4,7 @@ import adventday.AdventDay
 import adventday.InputRepresentation
 
 object Day05 : AdventDay(2026, 5, "Rhythmic Factory") {
-    sealed interface Button : (Long) -> Long {
+    private sealed interface Button : (Long) -> Long {
         data class NumberButton(val number: Long) : Button {
             override fun invoke(x: Long) = x * 10 + number
         }
@@ -37,41 +37,37 @@ object Day05 : AdventDay(2026, 5, "Rhythmic Factory") {
         }
     }
 
-    override fun part1(input: InputRepresentation): Long {
-        val parsed = input.text.split(' ').map { Button.parse(it.split("[", "]")[1]) }
-        val resultingNumbers = mutableSetOf<Long>(0)
-        for (button in parsed) {
-            for (secondButton in parsed) {
-                for (thirdButton in parsed) {
-                    val afterFirstButton = button(0)
-                    resultingNumbers += afterFirstButton
-                    val afterSecondButton = secondButton(afterFirstButton)
-                    resultingNumbers += afterSecondButton
-                    val afterThirdButton = thirdButton(afterSecondButton)
-                    resultingNumbers += afterThirdButton
-                }
+    private fun InputRepresentation.parseButtons(): List<Button> = text
+        .split(' ')
+        .map { Button.parse(it.split("[", "]")[1]) }
+
+    private fun List<Button>.pressAllButtonsOnAllNumbersWith0AsStart() = generateSequence(setOf(0L)) { oldSet ->
+        oldSet + this.flatMap { button ->
+            oldSet.map { oldValue ->
+                val newValue = button(oldValue)
+                if (newValue < 10_000)
+                    newValue
+                else
+                    0
             }
         }
-        return resultingNumbers.sum()
     }
 
-    override fun part2(input: InputRepresentation): Long {
-        val parsed = input.text.split(' ').map { Button.parse(it.split("[", "]")[1]) }
-        return generateSequence(setOf(0L)) { oldSet ->
-            oldSet + parsed.flatMap { button ->
-                oldSet.map { oldValue ->
-                    val newValue = button(oldValue)
-                    if (newValue < 10_000)
-                        newValue
-                    else
-                        0
-                }
-            }
-        }
-            .zipWithNext()
-            .first { (a, b) -> a == b }
-            .first.sum()
-    }
+    override fun part1(input: InputRepresentation): Long = input
+        .parseButtons()
+        .pressAllButtonsOnAllNumbersWith0AsStart()
+        // count initial as button press
+        .take(4)
+        .last()
+        .sum()
+
+    override fun part2(input: InputRepresentation): Long = input
+        .parseButtons()
+        .pressAllButtonsOnAllNumbersWith0AsStart()
+        .zipWithNext()
+        // if two consecutive button presses result in same numbers we found all reachable numbers
+        .first { (a, b) -> a == b }
+        .first.sum()
 }
 
 fun main() = Day05.run()
