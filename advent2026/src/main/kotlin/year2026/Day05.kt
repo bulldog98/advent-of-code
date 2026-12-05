@@ -1,6 +1,5 @@
 package year2026
 
-import NotYetImplemented
 import adventday.AdventDay
 import adventday.InputRepresentation
 
@@ -56,8 +55,23 @@ object Day05 : AdventDay(2026, 5, "Rhythmic Factory") {
         return resultingNumbers.sum()
     }
 
-    override fun part2(input: InputRepresentation): Any =
-        NotYetImplemented
+    override fun part2(input: InputRepresentation): Long {
+        val parsed = input.text.split(' ').map { Button.parse(it.split("[", "]")[1]) }
+        return generateSequence(setOf(0L)) { oldSet ->
+            oldSet + parsed.flatMap { button ->
+                oldSet.map { oldValue ->
+                    val newValue = button(oldValue)
+                    if (newValue < 10_000)
+                        newValue
+                    else
+                        0
+                }
+            }
+        }
+            .zipWithNext()
+            .first { (a, b) -> a == b }
+            .first.sum()
+    }
 }
 
 fun main() = Day05.run()
