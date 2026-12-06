@@ -4,22 +4,49 @@ import Point2D
 import adventday.AdventDay
 import adventday.InputRepresentation
 import graph.AdjacencyListGraph
+import graph.Graph
 import graph.dijkstra
 import helper.numbers.toAllLongs
 
+@OptIn(ExperimentalStdlibApi::class)
 class Day06(
     val idOfPointSearchForPart2: Long,
     val pointForId1: Point2D,
     val pointForId2: Point2D,
     val pointForId3: Point2D,
 ) : AdventDay(2026, 6, "Obscured Airfield") {
-    override fun part1(input: InputRepresentation): Long {
+    // we assume a connected graph, so no separate sub graphs not connected with rest
+    private inner class GraphDataWithDistancesMemoized(val graph: Graph<Long>) {
+        private val memoization = mutableMapOf<Long, Pair<(Long) -> Long?, (Long) -> Long?>>()
+        val edges by lazy { graph.nodes.filter { graph.neighborsOf(it).size == 2 } }
+        val fullyConnectedNodes by lazy { graph.nodes.filter { graph.neighborsOf(it).size == 4 } }
+        val pointMostDistanceFromTwoOthers by lazy {
+            listOf(
+                pointForId1 to 1L,
+                pointForId2 to 2L,
+                pointForId3 to 3L).maxBy { (_, it) ->
+                listOfNotNull(stepsFromTo(1L, it), stepsFromTo(2L, it), stepsFromTo(3L, it))
+                    .sum()
+            }
+        }
+        val reconstruction by lazy { reconstructionFrom(pointMostDistanceFromTwoOthers.second) }
+
+        fun stepsFromTo(from: Long, to: Long): Long? {
+            val (distance) = memoization.getOrPutIfMissing(from) { graph.dijkstra(from) { _, _ -> 1 } }
+            return distance(to)
+        }
+        fun reconstructionFrom(from: Long): (Long) -> Long? = memoization
+            .getOrPutIfMissing(from) { graph.dijkstra(from) { _, _ -> 1 } }
+            .second
+    }
+
+    private fun parseRawGraph(input: InputRepresentation): Graph<Long> {
         val nodes = input.text.replace("-", " ").toAllLongs().toSet()
         val connections = input.lines.map {
             val (a, b) = it.split("-")
             a.toLong() to b.toAllLongs().toSet()
         }
-        val graph = AdjacencyListGraph(nodes) { v ->
+        return AdjacencyListGraph(nodes) { v ->
             connections.flatMap { (a, b) ->
                 when (v) {
                     a -> b
@@ -27,61 +54,30 @@ class Day06(
                     else -> emptyList()
                 }
             }
-        }
-        val edges = nodes.filter { graph.neighborsOf(it).size == 2 }
-        val (distanceFromFirstEdge) = graph.dijkstra(edges.first()) { _, _ -> 1L }
-        val distanceFromMiddleToEdge = (distanceFromFirstEdge(edges[1]) ?: error("cannot happen")) / 2
-        val potentialNodes = nodes.filter { graph.neighborsOf(it).size == 4 && distanceFromFirstEdge(it) == distanceFromMiddleToEdge }
-        val (distanceFromSecondEdge) = graph.dijkstra(edges[1]) { _, _ -> 1L }
-        val (distanceFromThirdEdge) = graph.dijkstra(edges[2]) { _, _ -> 1L }
-        val (distanceFromFourthEdge) = graph.dijkstra(edges[3]) { _, _ -> 1L }
-        return potentialNodes.first {
-            distanceFromSecondEdge(it) == distanceFromThirdEdge(it) &&
-            distanceFromFourthEdge(it) == distanceFromSecondEdge(it) &&
-            distanceFromFourthEdge(it) == distanceFromMiddleToEdge
         }
     }
 
-    override fun part2(input: InputRepresentation): Point2D {
-        val nodes = input.text.replace("-", " ").toAllLongs().toSet()
-        val connections = input.lines.map {
-            val (a, b) = it.split("-")
-            a.toLong() to b.toAllLongs().toSet()
-        }
-        val graph = AdjacencyListGraph(nodes) { v ->
-            connections.flatMap { (a, b) ->
-                when (v) {
-                    a -> b
-                    in b -> listOf(a)
-                    else -> emptyList()
-                }
-            }
-        }
-        val (distanceFromOne, wayReconstructionOne) = graph.dijkstra(1) { _, _ -> 1L }
-        val (distanceFromTwo, wayReconstructionTwo) = graph.dijkstra(2) { _, _ -> 1L }
-        val (distanceFromThree, wayReconstructionThree) = graph.dijkstra(3) { _, _ -> 1L }
-        val pointMostDistanceFromTwoOthers = listOf(
-            pointForId1 to 1L,
-            pointForId2 to 2L,
-            pointForId3 to 3L).maxBy { (_, it) ->
-            (distanceFromOne(it) ?: 0L) +
-                (distanceFromTwo(it) ?: 0L) +
-                (distanceFromThree(it) ?: 0L)
-        }
+    private fun parse(input: InputRepresentation) = GraphDataWithDistancesMemoized(
+        parseRawGraph(input)
+    )
 
-        val reconstruction = when (pointMostDistanceFromTwoOthers.second) {
-            1L -> wayReconstructionOne
-            2L -> wayReconstructionTwo
-            else -> wayReconstructionThree
+    override fun part1(input: InputRepresentation): Long = with(parse(input)) {
+        val distanceFromMiddleToEdge = (stepsFromTo(edges.first(), edges[1]) ?: error("can not happen")) / 2
+        val potentialNodes = fullyConnectedNodes.filter { stepsFromTo(edges.first() ,it) == distanceFromMiddleToEdge }
+        return potentialNodes.first {
+            edges.drop(1).all { e -> stepsFromTo(e, it) == distanceFromMiddleToEdge }
         }
+    }
+
+    override fun part2(input: InputRepresentation): Point2D = with(parse(input)) {
         fun findAllPotentialPointsFor(idOfPoint: Long): Set<Point2D> {
-            val wayFromP1 = generateSequence(idOfPoint) { reconstruction(it) }
+            val wayFromPoint = generateSequence(idOfPoint) { reconstruction(it) }
                 .toList().reversed()
             var positions = setOf(pointMostDistanceFromTwoOthers.first)
-            for (nodeId in wayFromP1.drop(1)) {
-                val distToId1 = distanceFromOne(nodeId)
-                val distToId2 = distanceFromTwo(nodeId)
-                val distToId3 = distanceFromThree(nodeId)
+            for (nodeId in wayFromPoint.drop(1)) {
+                val distToId1 = stepsFromTo(1, nodeId)
+                val distToId2 = stepsFromTo(2, nodeId)
+                val distToId3 = stepsFromTo(3, nodeId)
                 positions = positions.flatMap{ position ->
                     position.cardinalNeighbors.filter {
                         it.manhattanDistance(pointForId1) == distToId1 &&
@@ -92,19 +88,17 @@ class Day06(
             }
             return positions
         }
-
         val positions = findAllPotentialPointsFor(idOfPointSearchForPart2)
-        val edgesWithPotentialPositions = nodes.filter { graph.neighborsOf(it).size == 2 }
+        val edgesWithPotentialPositions = edges
             .map { it to findAllPotentialPointsFor(it) }
         val determinedEdges = edgesWithPotentialPositions.filter { it.second.size == 1 }
         if (determinedEdges.any { it.first == idOfPointSearchForPart2 }) {
             return determinedEdges.single { it.first == idOfPointSearchForPart2 }.second.first()
         }
         val (mostRestrictedEdge, edgePositions) = edgesWithPotentialPositions.minBy { it.second.size }
-        val (distanceFromMostRestrictedEdge) = graph.dijkstra(mostRestrictedEdge) { _, _ -> 1L }
 
         return positions.single { p ->
-            edgePositions.any { it.manhattanDistance(p) == distanceFromMostRestrictedEdge(idOfPointSearchForPart2) }
+            edgePositions.any { it.manhattanDistance(p) == stepsFromTo(mostRestrictedEdge, idOfPointSearchForPart2) }
         }
     }
 
