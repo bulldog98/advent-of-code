@@ -32,7 +32,7 @@ object Day17 : AdventDay(2021, 17, "Trick Shot") {
             .map { it.map { p -> p.position } }
 
         companion object {
-            fun parse(input: String) = input.toAllLongs().toList().let { (x1, x2, y1, y2) ->
+            fun parse(input: String) = input.toAllLongs().toList().let { [x1, x2, y1, y2] ->
                 TargetArea(x1..x2, y1..y2)
             }
         }

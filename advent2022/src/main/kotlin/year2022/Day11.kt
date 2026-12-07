@@ -15,9 +15,9 @@ class Day11 : AdventDay(2022, 11, "Monkey in the Middle") {
     private fun List<String>.parseSingleMonkey(): Monkey {
         val monkeyNumber = first().split(" ")[1].split(":")[0].toInt()
         val items = get(1).split("  Starting items: ")[1].split(", ").map { it.toInt() }
-        val (op, commands) = get(2).split("  Operation: ")[1]
+        val [op, commands] = get(2).split("  Operation: ")[1]
             .split(" = ")
-            .let { (_, b) ->
+            .let { [_, b] ->
                 val op: (Long, Long) -> Long = if (b.contains('*')) Long::times else Long::plus
                 op to  b.split(" * ", " + ")
             }

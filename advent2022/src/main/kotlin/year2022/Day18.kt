@@ -42,7 +42,7 @@ class Day18 : AdventDay(2022, 18, "Boiling Boulders") {
 
     override fun part1(input: InputRepresentation): Int {
         val lavaDroplets = input.lines.map { it: String ->
-            it.split(",").let { (x, y, z) ->
+            it.split(",").let { [x, y, z] ->
                 Point3D(x.toLong(), y.toLong(), z.toLong())
             }
         }.toSet()

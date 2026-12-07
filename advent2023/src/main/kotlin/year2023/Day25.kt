@@ -12,7 +12,7 @@ object Day25 : AdventDay(2023, 25, "Snowverload") {
         val nodes = input.lines.flatMap { it.split(" ", ": ") }.toSet()
         val connections = nodes.associateWith { n ->
             input.lines.filter { n in it }.flatMap {
-                val (first, second) = it.split(": ")
+                val [first, second] = it.split(": ")
                 if (n == first) second.split(" ")
                 else listOf(first)
             }
@@ -22,7 +22,7 @@ object Day25 : AdventDay(2023, 25, "Snowverload") {
         Files.newOutputStream(Path.of("./Day25_result.txt")).writer().use { out ->
             out.write("graph {${System.lineSeparator()}")
             edges.forEach {
-                val (a, b) = it.toList()
+                val [a, b] = it.toList()
                 out.write("""$a -- $b;${System.lineSeparator()}""")
             }
             out.write("}${System.lineSeparator()}")
@@ -42,8 +42,8 @@ object Day25 : AdventDay(2023, 25, "Snowverload") {
                             edges.filter { node in it && it !in restEdges }
                                 .flatMap { it.filter { n -> n != node } }
                         }
-                        val (d) = graph.dijkstra(edgesThatSplit[i].toList()[0]) { _, _ -> 1L }
-                        val (a, b) = nodes.partition { d(it) != null }
+                        val [d] = graph.dijkstra(edgesThatSplit[i].toList()[0]) { _, _ -> 1L }
+                        val [a, b] = nodes.partition { d(it) != null }
                         if (a.isNotEmpty() && a.size != 1 && b.isNotEmpty() && b.size != 1) {
                             return (a.size + 1) * (b.size - 1) // since start node of dijkstra has also d == null
                         }

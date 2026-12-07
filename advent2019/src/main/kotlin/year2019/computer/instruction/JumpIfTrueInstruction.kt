@@ -8,7 +8,7 @@ data object JumpIfTrueInstruction: Instruction {
 
     override suspend fun InstructionContext.executeWith(parameters: List<Long>) {
         assert(parameters.size == numberOfParameters) { "wrong number of parameters" }
-        val (testValue, jumpToLocation) = parameters
+        val [testValue, jumpToLocation] = parameters
         if (testValue > 0) {
             this.jumpTo(jumpToLocation)
         }

@@ -50,10 +50,10 @@ fun String.parse(): Elem {
 class Day13 : AdventDay(2022, 13, "Distress Signal") {
     override fun part1(input: InputRepresentation): Int {
         val pairWise = input.lines.chunked(3)
-        val stuff = pairWise.mapIndexed { i, (a, b) ->
+        val stuff = pairWise.mapIndexed { i, [a, b] ->
             a.parse().compareTo(b.parse()) to i + 1
-        }.filter { (c) -> c <= 0 }
-        return stuff.sumOf { (_, i) -> i }
+        }.filter { [c] -> c <= 0 }
+        return stuff.sumOf { [_, i] -> i }
     }
 
 

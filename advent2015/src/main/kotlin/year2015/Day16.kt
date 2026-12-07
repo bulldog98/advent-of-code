@@ -27,7 +27,7 @@ object Day16 : AdventDay(2015, 16, "Aunt Sue") {
             // Sue 1: goldfish: 4, cars: 1, samoyeds: 29
             fun parse(line: String): RememberedAboutAuntSue {
                 val list = line.split(": ", ", ")
-                val lookup = list.drop(1).chunked(2) { (a, b) ->
+                val lookup = list.drop(1).chunked(2) { [a, b] ->
                     a to b.toInt()
                 }.toMap()
                 return RememberedAboutAuntSue(
@@ -42,7 +42,7 @@ object Day16 : AdventDay(2015, 16, "Aunt Sue") {
         .lines
         .map(RememberedAboutAuntSue::parse)
         .single {
-            it.rememberedAbout.all { (aspect, count) ->
+            it.rememberedAbout.all { [aspect, count] ->
                 foundData[aspect] == count
             }
         }.number
@@ -51,7 +51,7 @@ object Day16 : AdventDay(2015, 16, "Aunt Sue") {
         .lines
         .map(RememberedAboutAuntSue::parse)
         .first {
-            it.rememberedAbout.all { (aspect, count) ->
+            it.rememberedAbout.all { [aspect, count] ->
                 when (aspect) {
                     "cats", "trees" -> foundData[aspect]?.let { indicatedData ->
                         count > indicatedData

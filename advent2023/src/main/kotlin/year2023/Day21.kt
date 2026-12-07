@@ -69,11 +69,11 @@ object Day21 : AdventDay(2023, 21, "Step Counter") {
                 in 0..<indexOfCycles -> justValues[depth]
                 else -> {
                     val formulas =
-                        answers.subList(indexOfCycles, answers.size).map { (y1, y2, y3) -> toQuadratic(y1, y2, y3) }
+                        answers.subList(indexOfCycles, answers.size).map { [y1, y2, y3] -> toQuadratic(y1, y2, y3) }
                     val sizeOfCycle = formulas.size
                     val iteration = (depth - indexOfCycles) / sizeOfCycle + 1
                     val indexInsideCycle = (depth - indexOfCycles) % sizeOfCycle
-                    formulas[indexInsideCycle].let { (a, b, c) -> a * iteration * iteration + b * iteration + c }
+                    formulas[indexInsideCycle].let { [a, b, c] -> a * iteration * iteration + b * iteration + c }
                 }
             }
         }

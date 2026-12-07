@@ -63,7 +63,11 @@ object Day16 : AdventDay(2024, 16, "Reindeer Maze") {
                 val empty = input.lines.findAllPositionsOf('.')
                 val startPoint = input.lines.findAllPositionsOf('S').first()
                 val finish = input.lines.findAllPositionsOf('E').first()
-                val canWalkIn = empty + startPoint + finish
+                val canWalkIn = buildSet {
+                    addAll(empty)
+                    add(startPoint)
+                    add(finish)
+                }
                 fun Point2D.isCornerOrSplitOrDeadEnd(): Boolean =
                     cardinalNeighbors.count { it in canWalkIn } in setOf(1, 3, 4) ||
                         listOf(
@@ -77,7 +81,7 @@ object Day16 : AdventDay(2024, 16, "Reindeer Maze") {
                 val nodes = nodePoints.flatMap {
                     DIRECTION.entries.map { dir -> it to dir }
                 }
-                val graph = AdjacencyListGraph(nodes) { (point, dir) ->
+                val graph = AdjacencyListGraph(nodes) { [point, dir] ->
                     val allowedRotations = listOf(point to dir.rotateCounterClockwise(), point to dir.rotateClockwise())
                     val goFurther = if (point + dir in walls)
                         emptyList()
@@ -99,7 +103,7 @@ object Day16 : AdventDay(2024, 16, "Reindeer Maze") {
         val reindeerMaze = ReindeerMaze.parse(input)
         val endPoints = DIRECTION.entries.map { dir -> reindeerMaze.finish to dir }.filter { it in reindeerMaze.nodes }
         return endPoints.minOf {
-            val (cost) = reindeerMaze.dijkstra(reindeerMaze.startPoint to DIRECTION.EAST, reindeerMaze::score)
+            val [cost] = reindeerMaze.dijkstra(reindeerMaze.startPoint to DIRECTION.EAST, reindeerMaze::score)
             cost(it) ?: Long.MAX_VALUE
         }
     }
@@ -117,7 +121,7 @@ object Day16 : AdventDay(2024, 16, "Reindeer Maze") {
     override fun part2(input: InputRepresentation): Long {
         val reindeerMaze = ReindeerMaze.parse(input)
         val endPoints = DIRECTION.entries.map { dir -> reindeerMaze.finish to dir }.filter { it in reindeerMaze.nodes }
-        val (costBacking) = reindeerMaze.dijkstra(
+        val [costBacking] = reindeerMaze.dijkstra(
             reindeerMaze.startPoint to DIRECTION.EAST,
             reindeerMaze::score
         )
@@ -134,7 +138,7 @@ object Day16 : AdventDay(2024, 16, "Reindeer Maze") {
             while (frontier.isNotEmpty()) {
                 val currentFrontierToMove = frontier.toMutableList().removeFirst()
                 frontier -= currentFrontierToMove
-                val (currentPos, currentDir) = currentFrontierToMove.node
+                val [currentPos, currentDir] = currentFrontierToMove.node
                 if (currentPos == reindeerMaze.finish) {
                     add(currentFrontierToMove.way)
                     continue
@@ -157,9 +161,9 @@ object Day16 : AdventDay(2024, 16, "Reindeer Maze") {
         }
         return buildSet {
             foundWays.forEach { way ->
-                way.zipWithNext().forEach { (node1, node2) ->
-                    val (pos1, dir1) = node1
-                    val (pos2) = node2
+                way.zipWithNext().forEach { [node1, node2] ->
+                    val [pos1, dir1] = node1
+                    val [pos2] = node2
                     if (pos1 == pos2) {
                         add(pos1)
                     }

@@ -10,14 +10,14 @@ data class BallReveal(private val balls: Map<String, Int>) : Map<String, Int> by
         }
 
     fun isPossibleWith(allowed: Map<String, Int>) =
-        !keys.any { it !in allowed } && all { (color, count) ->
+        !keys.any { it !in allowed } && all { [color, count] ->
             count <= (allowed[color] ?: 0)
         }
 
     companion object {
         private fun parseBallRevealList(countPlusColorList: List<String>) = BallReveal(
             countPlusColorList.associate {
-                it.split(" ").let { (num, color) ->
+                it.split(" ").let { [num, color] ->
                     color to num.toInt()
                 }
             }

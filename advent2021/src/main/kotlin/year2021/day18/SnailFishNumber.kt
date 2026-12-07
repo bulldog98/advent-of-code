@@ -35,18 +35,18 @@ sealed interface SnailFishNumber {
         override fun reduce(): SnailFishNumber = generateSequence(this) { oldNumber ->
             when {
                 oldNumber.canExplode() -> {
-                    val (leftValue, rightValue) = oldNumber.toExplode() ?: error("could not find pair to explode")
+                    val (left, right) = oldNumber.toExplode() ?: error("could not find pair to explode")
                     val explosionPath = oldNumber.findExplodePath()
                     val replacedWith0 = oldNumber.modifyWithPath(explosionPath) { SnailFishLiteralNumber(0) }
                     val leftReplaced = if (explosionPath.any { d -> d == Way.RIGHT })
                         replacedWith0.modifyWithPath(explosionPath.dropLastWhile { d -> d == Way.LEFT }.dropLast(1) + Way.LEFT) {
-                            it.addToRightMost((leftValue as SnailFishLiteralNumber).number)
+                            it.addToRightMost((left as SnailFishLiteralNumber).number)
                         }
                     else
                         replacedWith0
                     val rightReplaced = if (explosionPath.any { d -> d == Way.LEFT })
                         leftReplaced.modifyWithPath(explosionPath.dropLastWhile { d -> d == Way.RIGHT }.dropLast(1) + Way.RIGHT) {
-                            it.addToLeftMost((rightValue as SnailFishLiteralNumber).number)
+                            it.addToLeftMost((right as SnailFishLiteralNumber).number)
                         }
                     else
                         leftReplaced
@@ -58,9 +58,9 @@ sealed interface SnailFishNumber {
                 else -> oldNumber
             }
         }.zipWithNext()
-            .first {
+            .first { (val first, val second) ->
                 // println(it.first)
-                it.first == it.second
+                first == second
             }
             .first
         override fun canSplit(): Boolean = left.canSplit() || right.canSplit()
@@ -106,18 +106,18 @@ sealed interface SnailFishNumber {
     }
 
     companion object {
-        fun parse(input: String): SnailFishNumber = parseHelper(input).let {
-            assert(it.second.isEmpty()) { "should not leave rest for parsing ${it.second}" }
-            it.first
+        fun parse(input: String): SnailFishNumber = parseHelper(input).let { (val first, val second) ->
+            assert(second.isEmpty()) { "should not leave rest for parsing $second" }
+            first
         }
 
         private fun parseHelper(input: String): Pair<SnailFishNumber, String> = if (input.first().isDigit())
             SnailFishLiteralNumber(input.takeWhile { it.isDigit() }.toInt()) to input.dropWhile { it.isDigit() }
         else {
             assert(input.first() == '[') { ", separates snail numbers" }
-            val (left, r1) = parseHelper(input.drop(1))
+            val [left, r1] = parseHelper(input.drop(1))
             assert(r1.first() == ',') { ", separates snail numbers" }
-            val (right, r2) = parseHelper(r1.drop(1))
+            val [right, r2] = parseHelper(r1.drop(1))
             assert(r2.first() == ']') { ", separates snail numbers" }
             SnailFishPairNumber(left, right) to r2.drop(1)
         }

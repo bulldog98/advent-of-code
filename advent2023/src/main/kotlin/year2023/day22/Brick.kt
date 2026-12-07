@@ -14,11 +14,11 @@ data class Brick(val points: List<Point3D>, val supportedBy: List<Brick> = empty
         private val down = Point3D(0, 0, -1)
         private val up = Point3D(0, 0, 1)
         private fun String.parseBrickPieces(): Brick {
-            val (left, right) = split("~")
+            val [left, right] = split("~")
                 .map {
                     it.toAllLongs()
                         .toList()
-                        .let { (x, y, z) -> Point3D(x, y, z) }
+                        .let { [x, y, z] -> Point3D(x, y, z) }
                 }
             return Brick(when {
                 // input always only has one of x, y, z different
@@ -59,7 +59,7 @@ data class Brick(val points: List<Point3D>, val supportedBy: List<Brick> = empty
                         brick.copy(points = brick.points.map { it + down })
                 })
             }.zipWithNext()
-                .first { (a, b) -> a == b }
+                .first { [a, b] -> a == b }
                 .first
     }
 }

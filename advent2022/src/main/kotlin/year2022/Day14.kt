@@ -27,9 +27,9 @@ class Day14 : AdventDay(2022, 14, "Regolith Reservoir") {
             fun of(input: List<String>): Area {
                 val rocks = input.fold(mutableSetOf<Pair<Int, Int>>()) { acc, cur ->
                     cur.split(" -> ").map {
-                        val (a, b) = it.split(",")
+                        val [a, b] = it.split(",")
                         a.toInt() to b.toInt()
-                    }.windowed(2).forEach { (a, b) ->
+                    }.windowed(2).forEach { [a, b] ->
                         acc.addAll(allBetween(a, b))
                     }
                     acc
@@ -40,8 +40,8 @@ class Day14 : AdventDay(2022, 14, "Regolith Reservoir") {
 
         val lowestRow: Int
             get() = listOf(
-                blockedByRock.maxOfOrNull { (_, a) -> a },
-                blockedBySand.maxOfOrNull { (_, a) -> a },
+                blockedByRock.maxOfOrNull { [_, a] -> a },
+                blockedBySand.maxOfOrNull { [_, a] -> a },
             ).mapNotNull { it }.max()
 
         private fun isEmpty(point: Pair<Int, Int>): Boolean =
@@ -80,8 +80,8 @@ class Day14 : AdventDay(2022, 14, "Regolith Reservoir") {
 
     override fun part2(input: InputRepresentation): Int {
         var area = Area.of(input.lines)
-        val leftX = area.blockedByRock.minOf { (a) -> a }
-        val rightX = area.blockedByRock.maxOf { (a) -> a }
+        val leftX = area.blockedByRock.minOf { [a] -> a }
+        val rightX = area.blockedByRock.maxOf { [a] -> a }
         val lowest = area.lowestRow
         val additional = (leftX - lowest..rightX + lowest).map { x -> x to lowest + 2 }
         area = area.copy(blockedByRock = area.blockedByRock + additional)

@@ -17,7 +17,7 @@ sealed interface AntiNodeComputation : Computation {
         frequencies.forEach { c ->
             val antennas = input.findAllPositionsOf(c)
             if (antennas.size > 1) {
-                antennas.pairings().forEach { (a, b) ->
+                antennas.pairings().forEach { [a, b] ->
                     this.addAll(this@AntiNodeComputation(a, b, xRange, yRange))
                 }
             }
@@ -30,7 +30,7 @@ data object WithoutHarmonies : AntiNodeComputation {
         return listOf(
             antennaA + 2 * (antennaB - antennaA),
             antennaB + 2 * (antennaA - antennaB),
-        ).filter { it.x in xRange && it.y in yRange }
+        ).filter { (val x, val y) -> x in xRange && y in yRange }
     }
 }
 

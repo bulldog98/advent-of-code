@@ -55,8 +55,8 @@ class Day08 : AdventDay(2022, 8, "Treetop Tree House") {
 
     override fun part2(input: InputRepresentation): Int {
         val forest = input.lines.parseForest()
-        val visible = forest.getVisibleCoords().maxBy { (x, y) -> forest.scenicMeasure(x, y) }
-        return forest.scenicMeasure(visible.first, visible.second)
+        (val first, val second) = forest.getVisibleCoords().maxBy { [x, y] -> forest.scenicMeasure(x, y) }
+        return forest.scenicMeasure(first, second)
     }
 }
 

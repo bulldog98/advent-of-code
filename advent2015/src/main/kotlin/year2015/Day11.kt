@@ -14,17 +14,17 @@ object Day11 : AdventDay(2015, 11, "Corporate Policy") {
 
     fun String.passwordIsValid(): Boolean =
         // three increasing chars in a row (no gaps)
-        this.windowed(3).any { (a, b, c) -> a.inc() == b && b.inc() == c } &&
+        this.windowed(3).any { [a, b, c] -> a.inc() == b && b.inc() == c } &&
             // no forbidden letters
             this.none { it in setOf('i', 'o', 'l') } &&
             // 2 double letters non overlapping
-            this.take(3).let { (a, b, c) ->
+            this.take(3).let { [a, b, c] ->
                 // take first 2 into account
                 if (a == b && b != c)
                     1
                 else
                     0
-            } + this.windowed(3).count { (a, b, c) ->
+            } + this.windowed(3).count { [a, b, c] ->
             a != b && b == c
         } >= 2
 

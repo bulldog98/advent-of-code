@@ -24,7 +24,7 @@ class Day06(
             listOf(
                 pointForId1 to 1L,
                 pointForId2 to 2L,
-                pointForId3 to 3L).maxBy { (_, it) ->
+                pointForId3 to 3L).maxBy { [_, it] ->
                 listOfNotNull(stepsFromTo(1L, it), stepsFromTo(2L, it), stepsFromTo(3L, it))
                     .sum()
             }
@@ -32,7 +32,7 @@ class Day06(
         val reconstruction by lazy { reconstructionFrom(pointMostDistanceFromTwoOthers.second) }
 
         fun stepsFromTo(from: Long, to: Long): Long? {
-            val (distance) = memoization.getOrPutIfMissing(from) { graph.dijkstra(from) { _, _ -> 1 } }
+            val [distance] = memoization.getOrPutIfMissing(from) { graph.dijkstra(from) { _, _ -> 1 } }
             return distance(to)
         }
         fun reconstructionFrom(from: Long): (Long) -> Long? = memoization
@@ -43,11 +43,11 @@ class Day06(
     private fun parseRawGraph(input: InputRepresentation): Graph<Long> {
         val nodes = input.text.replace("-", " ").toAllLongs().toSet()
         val connections = input.lines.map {
-            val (a, b) = it.split("-")
+            val [a, b] = it.split("-")
             a.toLong() to b.toAllLongs().toSet()
         }
         return AdjacencyListGraph(nodes) { v ->
-            connections.flatMap { (a, b) ->
+            connections.flatMap { [a, b] ->
                 when (v) {
                     a -> b
                     in b -> listOf(a)
@@ -95,7 +95,7 @@ class Day06(
         if (determinedEdges.any { it.first == idOfPointSearchForPart2 }) {
             return determinedEdges.single { it.first == idOfPointSearchForPart2 }.second.first()
         }
-        val (mostRestrictedEdge, edgePositions) = edgesWithPotentialPositions.minBy { it.second.size }
+        val [mostRestrictedEdge, edgePositions] = edgesWithPotentialPositions.minBy { it.second.size }
 
         return positions.single { p ->
             edgePositions.any { it.manhattanDistance(p) == stepsFromTo(mostRestrictedEdge, idOfPointSearchForPart2) }

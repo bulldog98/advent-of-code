@@ -31,11 +31,11 @@ class Day21 : AdventDay(2022, 21, "Monkey Math") {
         fun containsHumanValue(lookup: (String) -> MonkeyEquation): HumanPosition
         companion object {
             private fun fromEquation(name: String, equation: String, op: MathOperation): Operation =
-                equation.split(op.separator).let { (a, b) ->
+                equation.split(op.separator).let { [a, b] ->
                     Operation(name, a, b, op)
                 }
             fun from(input: String): MonkeyEquation {
-                val (name, rest) = input.split(": ")
+                val [name, rest] = input.split(": ")
                 return when {
                     MathOperation.PLUS.separator in rest -> fromEquation(name, rest, MathOperation.PLUS)
                     MathOperation.MINUS.separator in rest -> fromEquation(name, rest, MathOperation.MINUS)
@@ -69,7 +69,7 @@ class Day21 : AdventDay(2022, 21, "Monkey Math") {
             a == "humn" -> HumanPosition.LEFT
             b == "humn" -> HumanPosition.RIGHT
             else -> {
-                val (left, right) = listOf(lookup(a), lookup(b)).map { it.containsHumanValue(lookup) }
+                val [left, right] = listOf(lookup(a), lookup(b)).map { it.containsHumanValue(lookup) }
                 when {
                     left != HumanPosition.NONE -> HumanPosition.LEFT
                     right != HumanPosition.NONE -> HumanPosition.RIGHT
@@ -134,7 +134,7 @@ class Day21 : AdventDay(2022, 21, "Monkey Math") {
         return lookupOperation["root"]!!.value(lookupOperation::getValue)
     }
     override fun part2(input: InputRepresentation): ValueNumber {
-        val (a, b) = input.lines.find { it.startsWith("root: ") }!!.drop(6).split(" + ")
+        val [a, b] = input.lines.find { it.startsWith("root: ") }!!.drop(6).split(" + ")
         val lookupEquation = computeOperationMap(input.lines.filter { "root: " !in it && "humn: " !in it }) +
                 mapOf("humn" to Unknown)
         val rootEquation = Operation("root", a, b, MathOperation.MINUS)

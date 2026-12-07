@@ -7,7 +7,7 @@ import helper.numbers.toAllLongs
 object Day09 : AdventDay(2023, 9, "Mirage Maintenance") {
     private fun Sequence<Long>.computeHistory() =
         generateSequence(this.toList()) { lastRow ->
-            lastRow.windowed(2).map { (a, b) ->
+            lastRow.windowed(2).map { [a, b] ->
                 b - a
             }
         }.takeWhile { it.any { n -> n != 0L } }

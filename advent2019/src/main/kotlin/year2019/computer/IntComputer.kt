@@ -37,7 +37,7 @@ class IntComputer private constructor(
     }
 
     suspend fun computeOneStep(): IntComputer {
-        val (instruction, parameters) = memory[instructionPointer.toInt()].splitInInstructionAndItsParameters(
+        val [instruction, parameters] = memory[instructionPointer.toInt()].splitInInstructionAndItsParameters(
             memory,
             instructionPointer,
             relativeBase
@@ -138,7 +138,7 @@ class IntComputer private constructor(
             val parameterModes =
                 digitsWithoutOpCodeFromRightToLeft.map { ParameterMode.entries[it.digitToInt()] } + generateSequence { ParameterMode.PositionMode }
             return instruction to parameterModes.withIndex()
-                .map { (indexMinus1, parameterMode) ->
+                .map { [indexMinus1, parameterMode] ->
                     val content = memory[(indexMinus1 + 1 + instructionPointer).toInt()]
                     if (indexMinus1 + 1 in instruction.writesToParameters) {
                         parameterMode.transformWriteParameter(content, relativeBase)

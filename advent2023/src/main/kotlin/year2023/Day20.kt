@@ -18,7 +18,7 @@ object Day20 : AdventDay(2023, 20, "Pulse Propagation") {
 
         companion object {
             fun of(input: String): Module {
-                val (part1, part2) = input.split(" -> ")
+                val [part1, part2] = input.split(" -> ")
                 val destinationModules = part2.split(", ")
                 return when {
                     part1 == "broadcaster" -> BroadCasterModule(destinationModules)
@@ -107,7 +107,7 @@ object Day20 : AdventDay(2023, 20, "Pulse Propagation") {
         while (pulsesToProcess.isNotEmpty()) {
             val pulseTriple = pulsesToProcess.removeFirst()
             doSomethingWithPulses(pulseTriple)
-            val (from, to, pulse) = pulseTriple
+            val [from, to, pulse] = pulseTriple
             val module = result[to] ?: continue
             val pulseToSend = module.sendPulse(from, pulse)
             result[to] = module.acceptPulseFrom(from, pulse)
@@ -120,10 +120,10 @@ object Day20 : AdventDay(2023, 20, "Pulse Propagation") {
     private operator fun Pair<Long, Long>.plus(other: Pair<Long, Long>) = first + other.first to second + other.second
 
     override fun part1(input: InputRepresentation): Long =
-        generateSequence(Module.of(input.lines) to (0L to 0L)) { (currentState, count) ->
+        generateSequence(Module.of(input.lines) to (0L to 0L)) { [currentState, count] ->
             var lowCount = 0L
             var highCount = 0L
-            val nextState = currentState.simulateOneButtonPush { (_, _, pulse) ->
+            val nextState = currentState.simulateOneButtonPush { [_, _, pulse] ->
                 if (pulse is Pulse.LowPulse) lowCount++ else highCount++
             }
             nextState to (lowCount to highCount) + count
@@ -131,7 +131,7 @@ object Day20 : AdventDay(2023, 20, "Pulse Propagation") {
             .take(1000)
             .last()
             .second
-            .let { (lowPulses, highPulses) ->
+            .let { [lowPulses, highPulses] ->
                 lowPulses * highPulses
             }
 
@@ -141,14 +141,14 @@ object Day20 : AdventDay(2023, 20, "Pulse Propagation") {
         // my input had lv as conjunction module that outputs into rx. Might not work if your input does not have the same
         if (rxInputConjunctionModule !is Module.ConjunctionModule) error("input of rx must be conjunction module otherwise computation fails")
         val rxInputModules = modules.filterValues { rxInputConjunctionModule.name in it.destinationModules }.map { it.key }
-        val history = generateSequence(Triple(modules, mapOf<String, List<Int>>(), 1)) { (state, history, round) ->
+        val history = generateSequence(Triple(modules, mapOf<String, List<Int>>(), 1)) { [state, history, round] ->
             val nextHistory = history.toMutableMap()
-            Triple(state.simulateOneButtonPush { (from, _, pulse) ->
+            Triple(state.simulateOneButtonPush { [from, _, pulse] ->
                 if (from in rxInputModules && pulse is Pulse.HighPulse) {
                     nextHistory[from] = (nextHistory[from] ?: emptyList()) + round
                 }
             }, nextHistory, round + 1)
-        }.first { (_, history) ->
+        }.first { [_, history] ->
             history.size == rxInputModules.size && history.values.all { it.size >= 2 }
         }.second
         // in my input the first ping was cycle length

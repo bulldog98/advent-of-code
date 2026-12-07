@@ -15,7 +15,7 @@ object Day15 : AdventDay(2015, 15, "Science for Hungry People") {
     ) {
         companion object {
             fun parse(line: String): Ingredient {
-                val (capacity, durability, flavor, texture, calories) = line.toAllLongs().map { it.toInt() }.toList()
+                val [capacity, durability, flavor, texture, calories] = line.toAllLongs().map { it.toInt() }.toList()
                 return Ingredient(
                     line.split(": ")[0],
                     capacity,
@@ -45,7 +45,7 @@ object Day15 : AdventDay(2015, 15, "Science for Hungry People") {
         }
 
     fun Recipe.scoreSingleAspect(getSingleAspect: (Ingredient) -> Int): Int =
-        fold(0) { acc, (amount, ingredient) ->
+        fold(0) { acc, [amount, ingredient] ->
             acc + amount * getSingleAspect(ingredient)
         }
 

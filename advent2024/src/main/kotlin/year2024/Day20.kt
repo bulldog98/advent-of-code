@@ -37,7 +37,11 @@ class Day20(private val minImprovement: Int) : AdventDay(2024, 20, "Race Conditi
                     walls,
                     start,
                     finish,
-                    AdjacencyListGraph(input.lines.findAllPositionsOf('.') + start + finish) { node ->
+                    AdjacencyListGraph(buildSet {
+                        addAll(input.lines.findAllPositionsOf('.'))
+                        add(start)
+                        add(finish)
+                    }) { node ->
                         node.cardinalNeighbors.filter { it !in walls }
                     }
                 )

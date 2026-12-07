@@ -14,7 +14,7 @@ data class Game(val id: Int, val balls: List<BallReveal>) {
     fun fewestPossible(): BallReveal {
         val currentMinimum = mutableMapOf<String, Int>()
         balls.forEach { reveal ->
-            reveal.forEach { (color, count) ->
+            reveal.forEach { [color, count] ->
                 if ((currentMinimum[color] ?: 0) < count) {
                     currentMinimum[color] = count
                 }

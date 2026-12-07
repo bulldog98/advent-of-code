@@ -31,13 +31,13 @@ class Day25Test {
         @Test
         fun `correct conversion from snafu`() {
             assertAll(
-                numberLookup.map { Executable { assertEquals(it.first, it.second.parseSnafuNumber()) } }
+                numberLookup.map { (val first, val second) -> Executable { assertEquals(first, second.parseSnafuNumber()) } }
             )
         }
         @Test
         fun `correct conversion to snafu`() {
             assertAll(
-                numberLookup.map { Executable { assertEquals(it.second, it.first.toSnafuNumber()) } }
+                numberLookup.map { (val first, val second) -> Executable { assertEquals(second, first.toSnafuNumber()) } }
             )
         }
     }

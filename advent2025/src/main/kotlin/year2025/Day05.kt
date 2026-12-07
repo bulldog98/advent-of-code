@@ -8,7 +8,7 @@ import helper.pair.mapSecond
 private fun InputRepresentation.toRangesAndIngredients(): Pair<List<LongRange>, List<Long>> = asTwoBlocks()
     .mapFirst {
         it.lines.map { line: String ->
-            val (i, j) = line.split("-")
+            val [i, j] = line.split("-")
             i.toLong()..j.toLong()
         }.sortedBy { it.first }
     }
@@ -21,7 +21,7 @@ private val LongRange.size: Long
 
 object Day05 : AdventDay(2025, 5, "Cafeteria") {
     override fun part1(input: InputRepresentation): Int {
-        val (ranges, rest) = input.toRangesAndIngredients()
+        val [ranges, rest] = input.toRangesAndIngredients()
         return rest.count { ranges.any { range -> it in range } }
     }
 

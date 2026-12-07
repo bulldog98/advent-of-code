@@ -82,7 +82,7 @@ class Day19 : AdventDay(2022, 19, "Not Enough Minerals") {
         fun maxMineGeodesIn(minutes: Int, blueprint: Blueprint, canBuyNext: Int = 15): Int {
             if (minutes == 0) return geodesMined
             val nextStates = allPossibleNextStates(blueprint, canBuyNext)
-            return nextStates.maxOf { (it, canBuy) -> it.maxMineGeodesIn(minutes - 1, blueprint, canBuy) }
+            return nextStates.maxOf { [it, canBuy] -> it.maxMineGeodesIn(minutes - 1, blueprint, canBuy) }
         }
     }
 
@@ -94,7 +94,7 @@ class Day19 : AdventDay(2022, 19, "Not Enough Minerals") {
     ) {
         companion object {
             fun from(input: String): Blueprint {
-                val (a, b, c, d) = input.split(". ")
+                val [a, b, c, d] = input.split(". ")
                 val oreRobotCost = a.split("costs ")[1].split(" ")[0].toInt()
                 val clayRobotCost = b.split("costs ")[1].split(" ")[0].toInt()
                 val obsidianRobotCost = c.split("costs ")[1].split(" ").let {

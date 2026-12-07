@@ -42,7 +42,11 @@ sealed interface ComputationTree {
         }
 
         override fun getUsedVariableNames(): List<String> =
-            left.getUsedVariableNames() + variableName + right.getUsedVariableNames()
+            buildList {
+                addAll(this@GateComputation.left.getUsedVariableNames())
+                add(this@GateComputation.variableName)
+                addAll(this@GateComputation.right.getUsedVariableNames())
+            }
 
         override fun computeValue(lookup: (String) -> Boolean): Boolean = computation(
             left.computeValue(lookup),
@@ -130,7 +134,7 @@ sealed interface ComputationTree {
 
     companion object {
         fun pares(gate: String): ComputationTree {
-            val (param1, param2, variable) = gate.split(" AND ", " XOR ", " OR ", " -> ")
+            val [param1, param2, variable] = gate.split(" AND ", " XOR ", " OR ", " -> ")
             return when {
                 "AND" in gate -> AndGateComputation(
                     variableName = variable,

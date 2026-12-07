@@ -14,7 +14,7 @@ object Day13 : AdventDay(2019, 13, "Care Package") {
         fun addInstruction(instruction: Long) {
             rememberedInstructions += instruction
             if (rememberedInstructions.size == 3) {
-                val (x, y, tileId) = rememberedInstructions
+                val [x, y, tileId] = rememberedInstructions
                 val point = Point2D(x, y)
                 pixels[point] = tileId
                 rememberedInstructions.clear()
@@ -56,7 +56,7 @@ object Day13 : AdventDay(2019, 13, "Care Package") {
         val output = mutableListOf<Long>()
         IntComputer.parse(input, output::add)
             .simulateUntilHalt()
-        return output.chunked(3).count { (_, _, tileId) ->
+        return output.chunked(3).count { [_, _, tileId] ->
             tileId == 2L
         }.toLong()
     }

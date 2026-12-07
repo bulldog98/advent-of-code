@@ -18,7 +18,7 @@ object Day06: AdventDay(2019, 6, "Universal Orbit Map") {
 
     override fun part1(input: InputRepresentation): Long {
         val orbits = input.lines.map { it: String ->
-            val (a, b) = it.split(")")
+            val [a, b] = it.split(")")
             a to b
         }
         val orbitMap = AdjacencyListGraph(input.lines.flatMap { it.split("(") }.toSet()) { stellarObject ->
@@ -30,7 +30,7 @@ object Day06: AdventDay(2019, 6, "Universal Orbit Map") {
 
     override fun part2(input: InputRepresentation): Long {
         val orbits = input.lines.map { it: String ->
-            val (a, b) = it.split(")")
+            val [a, b] = it.split(")")
             a to b
         }
         val orbitsWithoutSantaAndYou = orbits.filter { it.second != "SAN" && it.second != "YOU" }
@@ -40,7 +40,7 @@ object Day06: AdventDay(2019, 6, "Universal Orbit Map") {
             orbitsWithoutSantaAndYou.filter { it.first == stellarObject }.map { it.second } +
                 orbitsWithoutSantaAndYou.filter { it.second == stellarObject }.map { it.first }
         }
-        val (distance) = orbitMap.dijkstra(youAreOrbiting) { _,_ -> 1 }
+        val [distance] = orbitMap.dijkstra(youAreOrbiting) { _, _ -> 1 }
         return distance(santaOrbits) ?: Long.MAX_VALUE
     }
 }

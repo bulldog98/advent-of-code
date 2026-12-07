@@ -12,7 +12,7 @@ private infix fun Point3D.distanceTo(other: Point3D) =
     sqrt((x - other.x).toDouble().square() + (y - other.y).toDouble().square() + (z - other.z).toDouble().square())
 
 private fun Collection<Point3D>.shortestPairsSequence(): Sequence<Pair<Point3D, Point3D>> =
-    pairings().sortedBy { (a, b) -> a distanceTo b }
+    pairings().sortedBy { [a, b] -> a distanceTo b }
 
 private fun Set<CircuitNetwork>.connectWireBetween(junctionBoxA: Point3D, junctionBoxB: Point3D) = when {
     any { junctionBoxA in it && junctionBoxB in it } -> this
@@ -34,7 +34,7 @@ class Day08(val pairsToConnectInitially: Int) : AdventDay(2025, 8, "Playground")
         val circuitPairs = junctionBoxes.shortestPairsSequence()
         return circuitPairs
             .take(pairsToConnectInitially)
-            .fold(junctionBoxes.map(::CircuitNetwork).toSet()) { circuits, (a, b) ->
+            .fold(junctionBoxes.map(::CircuitNetwork).toSet()) { circuits, [a, b] ->
                 circuits.connectWireBetween(a, b)
             }
             .sortedBy { it.size }
@@ -49,7 +49,7 @@ class Day08(val pairsToConnectInitially: Int) : AdventDay(2025, 8, "Playground")
         val circuitPairs = junctionBoxes.shortestPairsSequence()
         val t = circuitPairs.runningFold(
             junctionBoxes.map(::CircuitNetwork).toSet() to (null as? Pair<Point3D, Point3D>?)
-        ) { (circuits), (a, b) ->
+        ) { [circuits], [a, b] ->
             circuits.connectWireBetween(a, b) to (a to b)
         }
         return t.first { it.first.size == 1 }.second?.let {

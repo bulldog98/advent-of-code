@@ -36,9 +36,9 @@ object Day14 : AdventDay(2023, 14, "Parabolic Reflector Dish") {
                     }
                 lookup.keys.toList().sortingFunction(getColumn)
                     .zipWithNext()
-                    .associateWith { (a, b) -> abs(lookup[a]!! - lookup[b]!!) }
+                    .associateWith { [a, b] -> abs(lookup[a]!! - lookup[b]!!) }
                     .filterValues { it != 0 }
-                    .flatMap { (key, count) ->
+                    .flatMap { [key, count] ->
                         val basePoint = listOf(key.first, key.second).sortingFunction(getColumn).last()
                         basePoint.setCountInDirection(count, direction)
                     }
@@ -83,13 +83,16 @@ object Day14 : AdventDay(2023, 14, "Parabolic Reflector Dish") {
                     input.findAllPositionsOf('O')
                 ).let {
                     it.copy(
-                        cubeRocks = it.cubeRocks
-                            + it.yRange.flatMap { y ->
+                        cubeRocks = buildSet {
+                            addAll(it.cubeRocks)
+                            it.yRange.flatMapTo(this) { y ->
                             listOf(-1, it.xRange.last + 1)
                                 .map { x -> Point2D(x, y) }
-                        } + it.xRange.flatMap { x ->
-                            listOf(-1, it.yRange.last + 1)
-                                .map { y -> Point2D(x, y) }
+                        }
+                            it.xRange.flatMapTo(this) { x ->
+                                listOf(-1, it.yRange.last + 1)
+                                    .map { y -> Point2D(x, y) }
+                            }
                         }
                     )
                 }
@@ -120,14 +123,14 @@ object Day14 : AdventDay(2023, 14, "Parabolic Reflector Dish") {
             .runningFold(emptyMap<Dish, List<Int>>()) { acc, cur ->
                 acc + (cur.value to ((acc[cur.value] ?: emptyList()) + cur.index))
             }.first {
-                it.any { (_, value) -> value.size > 2 }
+                it.any { [_, value] -> value.size > 2 }
             }.let { dishesToCycles ->
                 val dishesAfterCycle = dishesToCycles.filterValues { it.size >= 2 }
-                val (cycleStart, cycleLength) = dishesToCycles.values.first { it.size > 2 }.let { (a, b) ->
+                val [cycleStart, cycleLength] = dishesToCycles.values.first { it.size > 2 }.let { [a, b] ->
                     a to b - a
                 }
                 val firstEncounteredDishForOneBillion = ((1_000_000_000L - cycleStart) % cycleLength).toInt() + cycleStart
-                dishesAfterCycle.entries.first { (_, value) -> value.any { it == firstEncounteredDishForOneBillion } }.key.load
+                dishesAfterCycle.entries.first { [_, value] -> value.any { it == firstEncounteredDishForOneBillion } }.key.load
             }
 }
 

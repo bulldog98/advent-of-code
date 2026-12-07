@@ -7,7 +7,7 @@ import helper.pair.mapFirst
 import helper.pair.mapSecond
 
 fun List<String>.getPageOrderRules(): List<Pair<Long, Long>> = map { orderRule ->
-        val (a, b) = orderRule.split("|").map { it.toLong() }
+        val [a, b] = orderRule.split("|").map { it.toLong() }
         a to b
     }
 
@@ -23,7 +23,7 @@ class PageOrderRuleComparator(private val pageOrderRules: List<Pair<Long, Long>>
 }
 
 private fun List<Long>.orderByRules(orderRules: List<Pair<Long, Long>>): List<Long> {
-    val applyingRules = orderRules.filter { (a, b) -> a in this && b in this }
+    val applyingRules = orderRules.filter { [a, b] -> a in this && b in this }
     val pageOrderRuleComparator = PageOrderRuleComparator(applyingRules)
 
     return this.sortedWith(pageOrderRuleComparator)
@@ -35,10 +35,10 @@ fun InputRepresentation.getPageOrderRulesAndOrdering() = asTwoBlocks()
 
 object Day05 : AdventDay(2024, 5, "Print Queue") {
     override fun part1(input: InputRepresentation): Long {
-        val (orderRules, orderings) = input.getPageOrderRulesAndOrdering()
+        val [orderRules, orderings] = input.getPageOrderRulesAndOrdering()
 
         return orderings.filter {
-            it.windowed(2).all { (a, b) ->
+            it.windowed(2).all { [a, b] ->
                 a to b in orderRules
             }
         }.sumOf {
@@ -47,10 +47,10 @@ object Day05 : AdventDay(2024, 5, "Print Queue") {
     }
 
     override fun part2(input: InputRepresentation): Long {
-        val (orderRules, orderings) = input.getPageOrderRulesAndOrdering()
+        val [orderRules, orderings] = input.getPageOrderRulesAndOrdering()
 
         return orderings.filter {
-            it.windowed(2).any { (a, b) ->
+            it.windowed(2).any { [a, b] ->
                 b to a in orderRules
             }
         }.map {

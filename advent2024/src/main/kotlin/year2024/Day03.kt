@@ -12,7 +12,7 @@ object Day03 : AdventDay(2024, 3, "Mull It Over") {
         PARSE_MULTIPLICATIONS.toRegex()
             .findAll(input.text)
             .sumOf {
-                val (x, y) = it.destructured
+                val [x, y] = it.destructured
                 x.toLong() * y.toLong()
             }
 
@@ -31,7 +31,7 @@ object Day03 : AdventDay(2024, 3, "Mull It Over") {
         return PARSE_MULTIPLICATIONS.toRegex()
             .findAll(instructionsToComplete.joinToString(""))
             .sumOf {
-                val (x, y) = it.destructured
+                val [x, y] = it.destructured
                 x.toLong() * y.toLong()
             }
     }

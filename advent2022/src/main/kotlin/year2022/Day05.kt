@@ -26,7 +26,7 @@ data class Field(val cols: List<List<Char>>, val pickup: (List<Char>, Int) -> Li
 }
 
 private fun String.parseMove(): Move {
-    val (a, b, c) = split(" ").mapNotNull { it.toIntOrNull() }
+    val [a, b, c] = split(" ").mapNotNull { it.toIntOrNull() }
     // fixup count starts with 0
     return Triple(a, b - 1, c - 1)
 }
@@ -61,7 +61,7 @@ private fun computeInstructions(
 
 class Day05 : AdventDay(2022, 5, "Supply Stacks") {
     override fun part1(input: InputRepresentation): String {
-        val (start, instructions) = input.asTwoBlocks()
+        val [start, instructions] = input.asTwoBlocks()
         val result = computeInstructions(start.lines, instructions.lines) { column, i ->
             column.take(i).reversed()
         }
@@ -69,7 +69,7 @@ class Day05 : AdventDay(2022, 5, "Supply Stacks") {
     }
 
     override fun part2(input: InputRepresentation): String {
-        val (start, instructions) = input.asTwoBlocks()
+        val [start, instructions] = input.asTwoBlocks()
         val result = computeInstructions(start.lines, instructions.lines) { column, i ->
             column.take(i)
         }

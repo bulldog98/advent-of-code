@@ -16,7 +16,7 @@ data class TachyonManifold(
         if (lastPositions.keys.first() !in this@TachyonManifold) return@generateSequence null
 
         buildMap {
-            lastPositions.forEach { (lastPosition, count) ->
+            lastPositions.forEach { [lastPosition, count] ->
                 val next = lastPosition + Point2D.DOWN
 
                 if (this@TachyonManifold.splitsAt(next)) {

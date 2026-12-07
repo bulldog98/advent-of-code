@@ -8,7 +8,7 @@ class Day09 : AdventDay(2022, 9, "Rope Bridge") {
     sealed class RopeMove(val amount: Int) {
         companion object {
             fun from(input: String) =
-                input.split(" ").let { (a, b) ->
+                input.split(" ").let { [a, b] ->
                     when (a) {
                         "L" -> Left(b.toInt())
                         "R" -> Right(b.toInt())

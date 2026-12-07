@@ -56,7 +56,7 @@ data class ClawMachineConfiguration(
     }
 
     companion object {
-        private fun String.parsePointMovement(): Point2D = pointRegex.find(this)?.destructured?.let { (x, y) ->
+        private fun String.parsePointMovement(): Point2D = pointRegex.find(this)?.destructured?.let { [x, y] ->
             Point2D(x.toLong(), y.toLong())
         } ?: error("has to have x and y")
 
@@ -66,7 +66,7 @@ data class ClawMachineConfiguration(
             return ClawMachineConfiguration(
                 input[0].parsePointMovement(),
                 input[1].parsePointMovement(),
-                input[2].toAllLongs().toList().let { (x, y) -> Point2D(x, y) },
+                input[2].toAllLongs().toList().let { [x, y] -> Point2D(x, y) },
             )
         }
     }

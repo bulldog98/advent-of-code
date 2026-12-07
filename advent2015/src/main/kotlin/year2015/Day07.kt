@@ -10,14 +10,13 @@ object Day07 : AdventDay(2015, 7, "Some Assembly Required") {
     private fun Map<String, UShort>.canEvaluateVariableOrInt(variableOrInt: String) =
         variableOrInt.all { it.isDigit() } || this.containsKey(variableOrInt)
 
-    private fun Map<String, UShort>.canEvaluateInstruction(instruction: Instruction): Boolean = when {
-        instruction is Instruction.FixedWire -> canEvaluateVariableOrInt(instruction.valueOrNumber)
-        instruction is Instruction.And -> canEvaluateVariableOrInt(instruction.left) && canEvaluateVariableOrInt(instruction.right)
-        instruction is Instruction.Or -> canEvaluateVariableOrInt(instruction.left) && canEvaluateVariableOrInt(instruction.right)
-        instruction is Instruction.LeftShift -> canEvaluateVariableOrInt(instruction.left)
-        instruction is Instruction.RightShift -> canEvaluateVariableOrInt(instruction.left)
-        instruction is Instruction.Not -> canEvaluateVariableOrInt(instruction.variable)
-        else -> error("Unhandled case $instruction")
+    private fun Map<String, UShort>.canEvaluateInstruction(instruction: Instruction): Boolean = when (instruction) {
+        is Instruction.FixedWire -> canEvaluateVariableOrInt(instruction.valueOrNumber)
+        is Instruction.And -> canEvaluateVariableOrInt(instruction.left) && canEvaluateVariableOrInt(instruction.right)
+        is Instruction.Or -> canEvaluateVariableOrInt(instruction.left) && canEvaluateVariableOrInt(instruction.right)
+        is Instruction.LeftShift -> canEvaluateVariableOrInt(instruction.left)
+        is Instruction.RightShift -> canEvaluateVariableOrInt(instruction.left)
+        is Instruction.Not -> canEvaluateVariableOrInt(instruction.variable)
     }
 
     fun Map<String, Instruction>.evaluateWire(wire: String): UShort {

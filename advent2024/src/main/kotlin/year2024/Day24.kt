@@ -37,7 +37,7 @@ object Day24 : AdventDay(2024, 24, "Crossed Wires") {
                     else -> error("could not parse")
                 }
             }
-        }.let { (lookup, computations) ->
+        }.let { [lookup, computations] ->
             computations.joinToString("") {
                 if (it.computeValue(lookup::getValue)) "1" else "0"
             }.toLong(2)
@@ -50,7 +50,7 @@ object Day24 : AdventDay(2024, 24, "Crossed Wires") {
 
         @Suppress("RemoveExplicitTypeArguments") // compiler can not infer, but idea thinks it can
         val exchanging = buildList<Pair<String, String>> {
-            var completedComputations = fold(initialComputations) { comp, (switchA, switchB) ->
+            var completedComputations = fold(initialComputations) { comp, [switchA, switchB] ->
                 comp.map { it.rewireOutput(switchA, switchB) }
             }.getCompletedComputations()
             var zComputations = completedComputations.filter { it.variableName.startsWith('z') }
@@ -60,12 +60,12 @@ object Day24 : AdventDay(2024, 24, "Crossed Wires") {
                     !it.isValidAdditionForBit(i, maxBit)
                 }.first()
                 val index = zComputations.indexOf(invalidComputation)
-                val (variable, checker) = invalidComputation.getInvalidPartForAdditionForBit(index, maxBit)
+                val [variable, checker] = invalidComputation.getInvalidPartForAdditionForBit(index, maxBit)
                     ?: error("could not compute")
 
                 val otherVar = completedComputations.single { it.checker(index) }.variableName
                 add(variable to otherVar)
-                completedComputations = fold(initialComputations) { comp, (switchA, switchB) ->
+                completedComputations = fold(initialComputations) { comp, [switchA, switchB] ->
                     comp.map { it.rewireOutput(switchA, switchB) }
                 }.getCompletedComputations()
                 zComputations = completedComputations.filter { it.variableName.startsWith('z') }

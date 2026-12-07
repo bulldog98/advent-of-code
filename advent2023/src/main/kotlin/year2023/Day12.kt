@@ -8,7 +8,7 @@ object Day12 : AdventDay(2023, 12, "Hot Springs") {
     data class Line(val pattern: String, val numRepresentation: List<Int>) {
         companion object {
             fun of(input: String): Line {
-                val (first, second) = input.split(" ")
+                val [first, second] = input.split(" ")
                 return Line(first, second.parseAllInts().toList())
             }
         }
@@ -113,7 +113,7 @@ object Day12 : AdventDay(2023, 12, "Hot Springs") {
     override fun part2(input: InputRepresentation): Long =
         input
             .lines.map { line: String ->
-                val (pattern, nums) = line.split(" ")
+                val [pattern, nums] = line.split(" ")
                 val newPattern = listOf(pattern).repeatList(5).joinToString("?") { it }
                 val newNums = listOf(nums).repeatList(5).joinToString(",") { it }
                 "$newPattern $newNums"

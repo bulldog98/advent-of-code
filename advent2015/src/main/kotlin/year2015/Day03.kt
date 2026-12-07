@@ -26,10 +26,10 @@ object Day03 : AdventDay(2015, 3, "Perfectly Spherical Houses in a Vacuum") {
     override fun part2(input: InputRepresentation): Int = input
         .lines[0]
         .chunked(2)
-        .runningFold(Point2D.ORIGIN to Point2D.ORIGIN) { (santa, roboSanta), (santaInstruction, roboSantaInstruction) ->
+        .runningFold(Point2D.ORIGIN to Point2D.ORIGIN) { [santa, roboSanta], [santaInstruction, roboSantaInstruction] ->
             santa + santaInstruction.toDirection() to roboSanta + roboSantaInstruction.toDirection()
         }
-        .flatMap { (a, b) -> listOf(a, b) }
+        .flatMap { [a, b] -> listOf(a, b) }
         .toSet()
         .size
 }

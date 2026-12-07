@@ -41,12 +41,12 @@ data class Board(
             .mapFirst { movingHerds ->
                 movingHerds.associateBy({ it.key }) { it.value }
             }.mapFirst {
-                it.mapKeys { (position, herd) ->
+                it.mapKeys { [position, herd] ->
                     herd.moveIfPossibleFrom(position)
                 }.toMap()
             }.mapSecond { nonMovingHerds ->
                 nonMovingHerds.associateBy({ it.key }) { it.value }
-            }.let { (movedHerds, nonMovingHerds) ->
+            }.let { [movedHerds, nonMovingHerds] ->
                 copy(data = movedHerds + nonMovingHerds)
             }
 

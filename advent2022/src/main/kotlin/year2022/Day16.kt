@@ -47,7 +47,7 @@ class Day16 : AdventDay(2022, 16, "Proboscidea Volcanium") {
     private operator fun List<ValveNode>.minus(other: Set<String>) = filter { it.name !in other }
 
     private fun ValveNode.restOf(opened: Set<String>, timeLeft: Int) =
-        distanceMap.filter { (key, timeNeeded) -> key !in opened && timeNeeded + 1 <= timeLeft }
+        distanceMap.filter { [key, timeNeeded] -> key !in opened && timeNeeded + 1 <= timeLeft }
 
     private fun List<ValveNode>.maxPath(opened: Set<String>, node: ValveNode, timeLeft: Int, sum: Int, open: Int): Int =
         when {
@@ -55,7 +55,7 @@ class Day16 : AdventDay(2022, 16, "Proboscidea Volcanium") {
             timeLeft == 0 -> sum
             node.restOf(opened, timeLeft).isEmpty() -> sum + timeLeft * open
             else -> node.restOf(opened, timeLeft)
-                .map { (nNode, distance) ->
+                .map { [nNode, distance] ->
                     val nextNode = first { it.name == nNode }
                     maxPath(
                         opened + node.name,
@@ -97,13 +97,13 @@ class Day16 : AdventDay(2022, 16, "Proboscidea Volcanium") {
         }
     }
 
-    private fun List<ValveNode>.maxPathWithElephantHelp(timeLeft: Int): Int = partition().map { (a, b) ->
+    private fun List<ValveNode>.maxPathWithElephantHelp(timeLeft: Int): Int = partition().maxOf { [a, b] ->
         val startNodeYou = a.first { it.name == "AA" }
         val startNodeElephant = b.first { it.name == "AA" }
         val you = a.maxPath(emptySet(), startNodeYou, timeLeft, 0, 0)
         val elephant = b.maxPath(emptySet(), startNodeElephant, timeLeft, 0, 0)
         you + elephant
-    }.max()
+    }
 
     override fun part1(input: InputRepresentation): Int {
         val nodes = input.lines.map { it: String -> ValveNode.of(it) }

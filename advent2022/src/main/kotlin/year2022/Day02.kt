@@ -55,7 +55,7 @@ private fun strategyPart2(opponent: String, goal: String): Shape = when (goal) {
 }
 
 private fun score(row: String, strategy: Strategy): Int {
-    val (a, b) = row.split(" ")
+    val [a, b] = row.split(" ")
     return score(Shape(a), strategy(a, b))
 }
 

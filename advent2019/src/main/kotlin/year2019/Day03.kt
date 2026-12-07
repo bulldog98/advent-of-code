@@ -18,7 +18,7 @@ object Day03 : AdventDay(2019, 3, "Crossed Wires") {
         private val allPoints by lazy {
             buildSet {
                 var lastPoint = Point2D.ORIGIN
-                directions.forEach { (direction, length) ->
+                directions.forEach { [direction, length] ->
                     repeat(length) {
                         lastPoint += direction.asPoint
                         add(lastPoint)
@@ -30,11 +30,11 @@ object Day03 : AdventDay(2019, 3, "Crossed Wires") {
         infix fun crosses(other: Wire): List<Point2D> =
             allPoints.filter { it in other.allPoints }
 
-        fun distanceOfPoint(crossPoint: Point2D) = directions.runningFold(Point2D.ORIGIN) { cur, (dir, length) ->
+        fun distanceOfPoint(crossPoint: Point2D) = directions.runningFold(Point2D.ORIGIN) { cur, [dir, length] ->
             cur + (dir.asPoint * length.toLong())
         }.zipWithNext().let {
-            val indexToCrossPoint = it.indexOfFirst { (a, b) -> crossPoint in a..b || crossPoint in b..a }
-            it.take(indexToCrossPoint + 1).fold(0L) { acc, (a, b) ->
+            val indexToCrossPoint = it.indexOfFirst { [a, b] -> crossPoint in a..b || crossPoint in b..a }
+            it.take(indexToCrossPoint + 1).fold(0L) { acc, [a, b] ->
                 acc + a.manhattanDistance(if (crossPoint in a..b || crossPoint in b..a) crossPoint else b)
             }
         }
@@ -55,14 +55,14 @@ object Day03 : AdventDay(2019, 3, "Crossed Wires") {
     }
 
     override fun part1(input: InputRepresentation): Long {
-        val (wire1, wire2) = input.lines.map { it: String -> Wire.parse(it) }
+        val [wire1, wire2] = input.lines.map { it: String -> Wire.parse(it) }
 
         return (wire1 crosses wire2).minOf { Point2D.ORIGIN.manhattanDistance(it) }
     }
 
     override fun part2(input: InputRepresentation): Long {
 
-        val (wire1, wire2) = input.lines.map { it: String -> Wire.parse(it) }
+        val [wire1, wire2] = input.lines.map { it: String -> Wire.parse(it) }
 
         return (wire1 crosses wire2).minOf { wire1.distanceOfPoint(it) + wire2.distanceOfPoint(it) }
     }

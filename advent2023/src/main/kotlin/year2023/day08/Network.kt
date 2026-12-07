@@ -4,7 +4,7 @@ data class Network(val leftRightOrder: String, val instructions: Map<String, Pai
     constructor(leftRightOrder: String, instructionLines: List<String>): this(
         leftRightOrder,
         instructionLines.associate { line ->
-            val (node, left, right) = line.split("=", "(", ")", ",").filter { it.isNotBlank() }.map { it.trim() }
+            val [node, left, right] = line.split("=", "(", ")", ",").filter { it.isNotBlank() }.map { it.trim() }
             node to (left to right)
         }
     )
@@ -13,9 +13,9 @@ data class Network(val leftRightOrder: String, val instructions: Map<String, Pai
         followingInstructionsFrom(node).first { endCondition(it.first) }.second
 
     private fun followingInstructionsFrom(node: String) =
-        generateSequence(node to 0L) { (node, i) ->
+        generateSequence(node to 0L) { [node, i] ->
             val inst = leftRightOrder[(i % leftRightOrder.length).toInt()]
-            val (l, r) = instructions[node]!!
+            val [l, r] = instructions[node]!!
             when (inst) {
                 'R' -> r to i +1
                 'L' -> l to i +1

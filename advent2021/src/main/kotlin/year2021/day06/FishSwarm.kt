@@ -4,8 +4,8 @@ typealias FishSwarm = Map<Int, Long>
 
 fun String.toFishSwarm(): FishSwarm = splitToSequence(",")
     .groupBy { it }
-    .mapValues { (_, v) -> v.size.toLong() }
-    .mapKeys { (k, _) -> k.toInt() }
+    .mapValues { [_, v] -> v.size.toLong() }
+    .mapKeys { [k, _] -> k.toInt() }
 
 fun FishSwarm.nextDayOf(timeToReproduce: Int): Pair<Int, Long?> = when(timeToReproduce) {
     6 -> {

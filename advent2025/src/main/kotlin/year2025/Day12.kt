@@ -7,8 +7,8 @@ object Day12 : AdventDay(2025, 12, "Christmas Tree Farm") {
     data class Area(val width: Int, val height: Int, val boxIndexToCount: Map<Int, Int>)
 
     fun String.parseArea(): Area {
-        val (dims, numbers) = this.split(": ")
-        val (width, height) = dims.split("x").map { it.toInt() }
+        val [dims, numbers] = this.split(": ")
+        val [width, height] = dims.split("x").map { it.toInt() }
         return Area(width, height, numbers.split(" ").mapIndexed { index, it -> index to it.toInt() }.toMap())
     }
 

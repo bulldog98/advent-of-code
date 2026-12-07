@@ -24,17 +24,15 @@ object Day03 : AdventDay(2026, 3, "Foggy Forest") {
     private fun Point2D.asNormalizedSquare(other: Point2D): Set<Point2D> = when {
         this == other -> error("points have to different")
         else -> {
-            val (dx, dy) = other - this
-            val offset = Point2D(-dy, dx)
+            val (x, y) = other - this
+            val offset = Point2D(-y, x)
             setOf(this, other, this + offset, other + offset)
         }
     }
 
     override fun part1(input: InputRepresentation): Long = sequence {
         val maxX = input.lines.first().length - 1
-        input.forAllTrees {
-            val x = it.x
-            val y = it.y
+        input.forAllTrees { (val x, val y) ->
             for (x2 in x + 1..maxX) {
                 val sideLength = x2 - x
                 val upperRight = Point2D(x2, y)

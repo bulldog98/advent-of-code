@@ -14,7 +14,7 @@ import year2021.day15.*
 object Day15 : AdventDay(2021, 15, "Chiton") {
     override fun part1(input: InputRepresentation): Long {
         val field = Field.of(input.lines)
-        val (distance) = field.asGraph()
+        val [distance] = field.asGraph()
             .dijkstra(Point2D(0, 0), field.costInSection(Point2D.ORIGIN))
         return (distance(field.bottomRight) ?: 0L)
     }
@@ -59,18 +59,16 @@ object Day15 : AdventDay(2021, 15, "Chiton") {
         }
         val surroundingGraph = AdjacencyListGraph(
             sections.flatMap { (graph.validStartPoints(it) + graph.validEndPoints(it)).map { p -> p to it } }.toSet()
-        ) { (point, section) ->
-            when {
-                point in graph.validStartPoints(section) && point in graph.validEndPoints(section) ->
+        ) { [point, section] ->
+            when (point) {
+                in graph.validStartPoints(section) if point in graph.validEndPoints(section) ->
                     (point.handleEndPoint(section) + graph.validEndPoints(section).map { it to section }).distinct() - (point to section)
-                point in graph.validEndPoints(section) ->
-                    point.handleEndPoint(section)
-                point in graph.validStartPoints(section) ->
-                    graph.validEndPoints(section).map { it to section }
+                in graph.validEndPoints(section) -> point.handleEndPoint(section)
+                in graph.validStartPoints(section) -> graph.validEndPoints(section).map { it to section }
                 else -> error("every point has to be start or end point point: $point, section: $section")
             }
         }
-        val (distance) = surroundingGraph.dijkstra(Point2D.ORIGIN to Point2D.ORIGIN) { (oldPoint, oldSection), (newPoint, newSection) ->
+        val [distance] = surroundingGraph.dijkstra(Point2D.ORIGIN to Point2D.ORIGIN) { [oldPoint, oldSection], [newPoint, newSection] ->
             when {
                 oldSection == newSection -> cache(oldSection)(oldPoint, newPoint) ?: Long.MAX_VALUE
                 else -> field.costInSection(newSection)(oldPoint, newPoint)

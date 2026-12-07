@@ -69,7 +69,7 @@ object Day16 : AdventDay(2023, 16, "The Floor Will Be Lava") {
                 }.toSet()
             }
                 .zipWithNext()
-                .first { (a, b) -> a == b }
+                .first { [a, b] -> a == b }
                 .first
         }
         val energizedTiles by lazy {
@@ -123,7 +123,12 @@ object Day16 : AdventDay(2023, 16, "The Floor Will Be Lava") {
         val leftStarts = floorMap.mapYBounds.map { Beam(Point2D(0, it), Point2D.RIGHT) }
         val rightStarts = floorMap.mapYBounds.map { Beam(Point2D(floorMap.mapXBounds.last, it), Point2D.LEFT) }
         val bottomStarts = floorMap.mapXBounds.map { Beam(Point2D(it, floorMap.mapYBounds.last), Point2D.UP) }
-        return (topStarts + leftStarts + rightStarts + bottomStarts).maxOf { startBeam ->
+        return buildList {
+            addAll(topStarts)
+            addAll(leftStarts)
+            addAll(rightStarts)
+            addAll(bottomStarts)
+        }.maxOf { startBeam ->
             floorMap.withBeam(startBeam).energizedTiles
         }
     }

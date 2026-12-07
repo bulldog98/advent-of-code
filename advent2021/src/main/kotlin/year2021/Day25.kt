@@ -10,7 +10,7 @@ object Day25 : AdventDay(2021, 25, "Sea Cucumber") {
         Board(input)
             .simulate()
             .windowed(2)
-            .indexOfFirst { (last, now) ->
+            .indexOfFirst { [last, now] ->
                 last == now
             } + 1
 

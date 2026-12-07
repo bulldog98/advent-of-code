@@ -60,7 +60,7 @@ object Day07 : AdventDay(2019, 7, "Amplification Circuit") {
         return allPhaseSettings.allPermutations().maxOf { phaseSettingConfiguration ->
             runBlocking {
                 val debugOutput: (String) -> Unit = {}
-                val (phaseSetting1, phaseSetting2, phaseSetting3, phaseSetting4, phaseSetting5) = phaseSettingConfiguration
+                val [phaseSetting1, phaseSetting2, phaseSetting3, phaseSetting4, phaseSetting5] = phaseSettingConfiguration
                 val channels = (0..4).map { Channel<Long>() }
                 val computers = (0..4).map { input.setupComputer(it + 1, channels[it], channels[(it + 1) % 5], debugOutput) }
 
@@ -97,11 +97,9 @@ object Day07 : AdventDay(2019, 7, "Amplification Circuit") {
                 }
                 // endregion
 
-                runBlocking {
-                    (0..3).forEach {
-                        monitoredExecutions[it].join()
-                        debugOutput("computer ${it + 1} finished")
-                    }
+                (0..3).forEach {
+                    monitoredExecutions[it].join()
+                    debugOutput("computer ${it + 1} finished")
                 }
                 channels[0].receive()
             }

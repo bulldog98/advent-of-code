@@ -9,11 +9,11 @@ abstract class AdventDay(val year: Int, val day: Int, val title: String) {
     abstract fun part2(input: InputRepresentation) : Any
     fun run() {
         println("--- AoC $year, Day $day: $title ---\n")
-        measureTimedValue { part1(inputFiles.inputFile) }.let { (value, time) ->
-            println("Part 1 solution: ${part1DisplayModification(value)} took $time")
+        measureTimedValue { part1(inputFiles.inputFile) }.let { (value, duration) ->
+            println("Part 1 solution: ${part1DisplayModification(value)} took $duration")
         }
-        measureTimedValue { part2(inputFiles.inputFile) }.let { (value, time) ->
-            println("Part 2 solution: ${part2DisplayModification(value)} took $time")
+        measureTimedValue { part2(inputFiles.inputFile) }.let { (value, duration) ->
+            println("Part 2 solution: ${part2DisplayModification(value)} took $duration")
         }
     }
 

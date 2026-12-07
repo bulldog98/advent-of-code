@@ -28,7 +28,7 @@ object Day05 : AdventDay(2026, 5, "Rhythmic Factory") {
                 input.startsWith("*") -> MultiplyButton(input.drop(1).toLong())
                 input.startsWith("/") -> DivideButton(input.drop(1).toLong())
                 input == "oct" -> OctalButton
-                input.contains("->") -> input.split("->").let { (a, b) ->
+                input.contains("->") -> input.split("->").let { [a, b] ->
                     ReplaceButton(a.toLong(), b.toLong())
                 }
                 input == "bksp" -> BackspaceButton
@@ -66,7 +66,7 @@ object Day05 : AdventDay(2026, 5, "Rhythmic Factory") {
         .pressAllButtonsOnAllNumbersWith0AsStart()
         .zipWithNext()
         // if two consecutive button presses result in same numbers we found all reachable numbers
-        .first { (a, b) -> a == b }
+        .first { [a, b] -> a == b }
         .first.sum()
 }
 

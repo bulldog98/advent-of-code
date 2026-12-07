@@ -10,7 +10,7 @@ data object AddInstruction: Instruction {
 
     override suspend fun InstructionContext.executeWith(parameters: List<Long>) {
         assert(parameters.size == numberOfParameters) { "wrong number of parameters" }
-        val (firstParameter, secondParameter, destinationAddress) = parameters
+        val [firstParameter, secondParameter, destinationAddress] = parameters
         memory[destinationAddress.toInt()] = firstParameter + secondParameter
     }
 }

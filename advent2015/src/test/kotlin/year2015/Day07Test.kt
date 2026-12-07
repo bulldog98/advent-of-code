@@ -25,7 +25,7 @@ class Day07Test {
                 "x" to  123u,
                 "y" to  456u,
             ),
-            instructions.mapValues { (wire) ->
+            instructions.mapValues { [wire] ->
                 instructions.evaluateWire(wire)
             }
         )

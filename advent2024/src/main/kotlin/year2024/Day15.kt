@@ -22,9 +22,9 @@ object Day15 : AdventDay(2024, 15, "Warehouse Woes") {
             is SimpleBox -> point == position
             is BigBox -> point == left || point == right
         }
-        operator fun contains(box: Box) = when {
-            this is SimpleBox && box is SimpleBox -> position == box.position
-            this is BigBox && box is BigBox -> listOf(left, right).any { it in listOf(box.left, box.right) }
+        operator fun contains(box: Box) = when (this) {
+            is SimpleBox if box is SimpleBox -> position == box.position
+            is BigBox if box is BigBox -> listOf(left, right).any { it in listOf(box.left, box.right) }
             else -> error("only one type of box is used together")
         }
         fun moveInDirection(direction: Point2D): Box
@@ -73,7 +73,11 @@ object Day15 : AdventDay(2024, 15, "Warehouse Woes") {
                 )
             }
             return copy(
-                boxes = boxes - boxesToMove + movedBoxes
+                boxes = buildSet {
+                    addAll(this@Field.boxes)
+                    removeAll(boxesToMove)
+                    addAll(movedBoxes)
+                }
             )
         }
 
@@ -108,7 +112,7 @@ object Day15 : AdventDay(2024, 15, "Warehouse Woes") {
     }
 
     override fun part1(input: InputRepresentation): Long {
-        val (map, instructions) = input.asTwoBlocks().mapSecond {
+        val [map, instructions] = input.asTwoBlocks().mapSecond {
             it.lines.flatMap { line -> line.map { char -> Instruction(char, char.toDirectionVector()) } }
         }
         val initialField = Field.parse(map.lines)
@@ -123,7 +127,7 @@ object Day15 : AdventDay(2024, 15, "Warehouse Woes") {
     }
 
     override fun part2(input: InputRepresentation): Long {
-        val (map, instructions) = input.asTwoBlocks().mapSecond {
+        val [map, instructions] = input.asTwoBlocks().mapSecond {
             it.lines.flatMap { line -> line.map { char -> Instruction(char, char.toDirectionVector()) } }
         }.mapFirst {
             it.lines.map { line: String ->

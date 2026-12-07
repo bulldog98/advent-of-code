@@ -7,6 +7,7 @@ val defaultDataDir: DirectoryProperty = objects.directoryProperty().fileValue(ro
 extension.dataPath.convention(defaultDataDir)
 
 val ensureDataInResources = tasks.register<EnsureDataInResourcesTask>("ensureDataInResources") {
+    description = "This task is responsible for having the data folder linked"
     data.set(extension.dataPath)
 }
 

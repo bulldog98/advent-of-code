@@ -17,7 +17,7 @@ private fun String.exactlyPositionsLit(vararg positions: Int) =
 private fun List<String>.extractCharacterFromSegment(): Char {
     assert(size == 6) { "segment must be 6 tall" }
     assert(listOf(3,4).any { length -> all { it.length == length }}) { "segment must be 3 or 4 wide" }
-    val (firstLine, secondLine, thirdLine, fourthLine, fifthLine, lastLine) = this
+    val [firstLine, secondLine, thirdLine, fourthLine, fifthLine, lastLine] = this
 
     // only I is 3 wide
     if (firstLine.length == 3) {

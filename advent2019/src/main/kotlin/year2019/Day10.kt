@@ -33,7 +33,7 @@ object Day10: AdventDay(2019, 10, "Monitoring Station") {
     }
 
     private fun Set<Point2D>.canBeSeenBy(viewPosition: Point2D): List<Point2D> = filter { other ->
-        val (vector, c) = viewPosition.directionVector(other)
+        val [vector, c] = viewPosition.directionVector(other)
         (1..<c).all { viewPosition + vector * it !in this }
     }
 
@@ -53,7 +53,7 @@ object Day10: AdventDay(2019, 10, "Monitoring Station") {
         var shot = 1
         quadrantsToShoot.forEach { isInQuadrantToShoot ->
             val toShot = remainingAsteroids.filter { isInQuadrantToShoot(it) }.toSet().canBeSeenBy(laserStation)
-                .sortedBy { atan2((it.y - laserStation.y).toDouble(), (it.x - laserStation.x).toDouble()) }
+                .sortedBy { (val x, val y) -> atan2((y - laserStation.y).toDouble(), (x - laserStation.x).toDouble()) }
             toShot.forEach {
                 shot++
                 remainingAsteroids -= it

@@ -20,7 +20,7 @@ data class Instructions(
             dots = input
                 .first
                 .map {
-                    val (x, y) = it.split(",")
+                    val [x, y] = it.split(",")
                     Point2D(x.toInt(), y.toInt())
                 }.toSet(),
             folds = input

@@ -22,7 +22,7 @@ data class Row(
 }
 
 fun String.toRow(): Row {
-    val (row1, row2, row3, row4, row5) = split(' ').filter { it.isNotBlank() }.map { it.toInt() }
+    val [row1, row2, row3, row4, row5] = split(' ').filter { it.isNotBlank() }.map { it.toInt() }
     return Row(
         row1,
         row2,

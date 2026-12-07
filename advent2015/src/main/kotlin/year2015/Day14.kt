@@ -12,7 +12,7 @@ class Day14(val winningTime: Int) : AdventDay(2015, 14, "Reindeer Olympics") {
             fun parse(line: String): Reindeer = regex.find(line)
                 ?.groups
                 ?.drop(1)
-                ?.let { (m1, m2, m3, m4) ->
+                ?.let { [m1, m2, m3, m4] ->
                     m1 ?: m2 ?: m3 ?: m4 ?: error("Not enough matches for $line")
                     Reindeer(
                         m1!!.value,

@@ -22,16 +22,16 @@ sealed interface Instruction {
         fun parse(input: String): Instruction =
             when {
                 " is at " in input -> input.split(" is at ")
-                    .let { (a, b) -> Exactly(
+                    .let { [a, b] -> Exactly(
                         a,
                         b.split(",")
                             .let { Point2D(it[0].toLong(), it[1].toLong()) }
                     ) }
-                " is between " in input -> input.split(" is between ").let { (a, b) ->
-                    b.split(" and ").let { (b, c) -> Between(a, b, c) }
+                " is between " in input -> input.split(" is between ").let { [a, b] ->
+                    b.split(" and ").let { [b, c] -> Between(a, b, c) }
                 }
-                " is " in input -> input.split(" is ").let { (location, rest) ->
-                    val (x, y) = rest.toAllLongs().toList()
+                " is " in input -> input.split(" is ").let { [location, rest] ->
+                    val [x, y] = rest.toAllLongs().toList()
                     OffsetFrom(location, Point2D(x, y), rest.split(" from ")[1])
                 }
                 else -> error("Unknown instruction: $input")

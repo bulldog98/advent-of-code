@@ -29,7 +29,7 @@ class Day14(
 
         companion object {
             fun parse(input: String) = input.toAllLongs()
-                .chunked(2) { (x, y) -> Point2D(x, y) }.toList().let { (a, b) -> RobotState(a, b) }
+                .chunked(2) { [x, y] -> Point2D(x, y) }.toList().let { [a, b] -> RobotState(a, b) }
         }
     }
 
@@ -45,15 +45,17 @@ class Day14(
 
         fun isDisplayingChristmasTree() = robots.any { robot ->
             val pos = robot.position
-            val offsets = listOf(Point2D.DOWN) +
-                listOf(Point2D.LEFT, Point2D.ORIGIN, Point2D.RIGHT).map { it + Point2D.DOWN } +
+            val offsets = buildList {
+                addAll(listOf(Point2D.DOWN))
+                listOf(Point2D.LEFT, Point2D.ORIGIN, Point2D.RIGHT).mapTo(this) { it + Point2D.DOWN }
                 listOf(
                     Point2D.LEFT + Point2D.LEFT,
                     Point2D.LEFT,
                     Point2D.ORIGIN,
                     Point2D.RIGHT,
                     Point2D.RIGHT + Point2D.RIGHT
-                ).map { it + Point2D.DOWN + Point2D.DOWN }
+                ).mapTo(this) { it + Point2D.DOWN + Point2D.DOWN }
+            }
             offsets.map { it + pos }.all { searchPosition -> robots.any { it.position == searchPosition } }
         }
 
@@ -100,12 +102,12 @@ class Day14(
     override fun part2(input: InputRepresentation): Int {
         val initialRobots = RobotField.parse(input, width, height)
         val theoreticalMaxRounds = initialRobots.theoreticalMaxRounds
-        val (index, result) = generateSequence(initialRobots) { robots ->
+        val [index, result] = generateSequence(initialRobots) { robots ->
             robots.move()
         }
             .take(theoreticalMaxRounds)
             .withIndex()
-            .first { (_, robots) -> robots.isDisplayingChristmasTree() }
+            .first { [_, robots] -> robots.isDisplayingChristmasTree() }
         println(result.generateField { if (it == 0) '.' else '*' })
         return index
     }

@@ -19,7 +19,7 @@ data class PackageDimension(
             length * width * height
 
     companion object {
-        fun parse(input: String) = input.split("x").let { (l, w, h) ->
+        fun parse(input: String) = input.split("x").let { [l, w, h] ->
             PackageDimension(
                 l.toInt(),
                 w.toInt(),

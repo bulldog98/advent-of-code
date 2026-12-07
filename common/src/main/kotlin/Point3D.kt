@@ -19,7 +19,7 @@ data class Point3D(val x: Long, val y: Long, val z: Long) {
         val FRONT = Point3D(1, 0, 0)
         val ORIGIN = Point3D(0, 0, 0)
 
-        fun parse(input: String) = input.split(",").let { (x, y, z) ->
+        fun parse(input: String) = input.split(",").let { [x, y, z] ->
             Point3D(x.toLong(), y.toLong(), z.toLong())
         }
     }

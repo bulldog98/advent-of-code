@@ -10,7 +10,7 @@ data object LessThanInstruction: Instruction {
 
     override suspend fun InstructionContext.executeWith(parameters: List<Long>) {
         assert(parameters.size == numberOfParameters) { "wrong number of parameters" }
-        val (a, b, location) = parameters
+        val [a, b, location] = parameters
         memory[location.toInt()] = if (a < b) 1 else 0
     }
 }

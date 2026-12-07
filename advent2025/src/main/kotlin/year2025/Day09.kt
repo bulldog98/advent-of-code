@@ -10,7 +10,7 @@ object Day09 : AdventDay(2025, 9, "Movie Theater") {
         // assume first parameter upperLeft corner, second downRight corner
         validRectangle: (Point2D, Point2D) -> Boolean = { _, _ -> true }
     ) = pairings()
-        .maxOf { (a, b) ->
+        .maxOf { [a, b] ->
             val leftMost = listOf(a, b).minOf { it.x }
             val rightMost = listOf(a, b).maxOf { it.x }
             val upMost = listOf(a, b).minOf { it.y }
@@ -23,21 +23,21 @@ object Day09 : AdventDay(2025, 9, "Movie Theater") {
 
     override fun part1(input: InputRepresentation): Long = input
         .lines
-        .map { it.split(",").let { (x, y) -> Point2D(x.toLong(), y.toLong()) } }
+        .map { it.split(",").let { [x, y] -> Point2D(x.toLong(), y.toLong()) } }
         .areaOfLargestRectangle()
 
     override fun part2(input: InputRepresentation): Long = input
         .lines
-        .map { it.split(",").let { (x, y) -> Point2D(x.toLong(), y.toLong()) } }
+        .map { it.split(",").let { [x, y] -> Point2D(x.toLong(), y.toLong()) } }
         .let { tiles ->
             // sorting, so all edges are e1.x <= e2.x && e1.y <= e2.y, since either | or - edges
             val edges = (tiles + tiles.subList(0, 1)).windowed(2).map { it.sorted() }
-            tiles.areaOfLargestRectangle { leftUpperCorner, rightLowerCorner ->
-                edges.none { (leftOrTop, rightOrBottom) ->
+            tiles.areaOfLargestRectangle { (val x, val y), (val x1 = x, val y1 = y) ->
+                edges.none { [leftOrTop, rightOrBottom] ->
                     // x is outside the edge
-                    leftUpperCorner.x < rightOrBottom.x && rightLowerCorner.x > leftOrTop.x &&
+                    x < rightOrBottom.x && x1 > leftOrTop.x &&
                         // y is outside the edge
-                        leftUpperCorner.y < rightOrBottom.y && rightLowerCorner.y > leftOrTop.y
+                        y < rightOrBottom.y && y1 > leftOrTop.y
                 }
             }
         }

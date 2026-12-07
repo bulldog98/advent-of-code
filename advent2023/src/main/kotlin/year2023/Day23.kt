@@ -12,10 +12,15 @@ object Day23 : AdventDay(2023, 23, "A Long Walk") {
 
     private fun List<String>.buildGraph(ignoreSlops: Boolean = false): Graph<Point2D> =
         AdjacencyListGraph(
-            findAllPositionsOf('.') + findAllPositionsOf('>') +
-                findAllPositionsOf('<') + findAllPositionsOf('v') + findAllPositionsOf('^')
+            buildSet {
+                addAll(this@buildGraph.findAllPositionsOf('.'))
+                addAll(this@buildGraph.findAllPositionsOf('>'))
+                addAll(this@buildGraph.findAllPositionsOf('<'))
+                addAll(this@buildGraph.findAllPositionsOf('v'))
+                addAll(this@buildGraph.findAllPositionsOf('^'))
+            }
         ) { cur ->
-            val bottomRight = Point2D(this[0].length - 1, this.size - 1)
+            (val x, val y) = Point2D(this[0].length - 1, this.size - 1)
             val leftOf = cur + Point2D.LEFT
             val rightOf = cur + Point2D.RIGHT
             val upOf = cur + Point2D.UP
@@ -24,7 +29,7 @@ object Day23 : AdventDay(2023, 23, "A Long Walk") {
                 listOf(leftOf)
             else
                 emptyList()
-            val right = if (rightOf.x <= bottomRight.x && (this[rightOf] in ".>" || (ignoreSlops && this[rightOf] in ".<>v^")))
+            val right = if (rightOf.x <= x && (this[rightOf] in ".>" || (ignoreSlops && this[rightOf] in ".<>v^")))
                 listOf(rightOf)
             else
                 emptyList()
@@ -32,7 +37,7 @@ object Day23 : AdventDay(2023, 23, "A Long Walk") {
                 listOf(upOf)
             else
                 emptyList()
-            val down = if (downOf.y <= bottomRight.y && (this[downOf] in ".v"|| (ignoreSlops && this[downOf] in ".<>v^")))
+            val down = if (downOf.y <= y && (this[downOf] in ".v"|| (ignoreSlops && this[downOf] in ".<>v^")))
                 listOf(downOf)
             else
                 emptyList()
@@ -45,8 +50,8 @@ object Day23 : AdventDay(2023, 23, "A Long Walk") {
         seenPoints: Set<Point2D> = emptySet()
     ): List<Int> =
         this[point]!!.flatMap {
-            val (p, cost) = it
-            val (_, p2) = p
+            val [p, cost] = it
+            val [_, p2] = p
             when (p2) {
                 in seenPoints -> emptyList()
                 to -> listOf(cost)

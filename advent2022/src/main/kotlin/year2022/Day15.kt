@@ -23,13 +23,13 @@ class Day15(private val row: Long, private val maxCoordinate: Int) : AdventDay(2
 
         companion object {
             fun of(input: String): Sensor {
-                val (a, b) = input.split(":")
-                val (x1, y1) = a.split(",")
-                val (x) = x1.split("=").mapNotNull { it.toLongOrNull() }
-                val (y) = y1.split("=").mapNotNull { it.toLongOrNull() }
-                val (x2, y2) = b.split(",")
-                val (foundX) = x2.split("=").mapNotNull { it.toLongOrNull() }
-                val (foundY) = y2.split("=").mapNotNull { it.toLongOrNull() }
+                val [a, b] = input.split(":")
+                val [x1, y1] = a.split(",")
+                val [x] = x1.split("=").mapNotNull { it.toLongOrNull() }
+                val [y] = y1.split("=").mapNotNull { it.toLongOrNull() }
+                val [x2, y2] = b.split(",")
+                val [foundX] = x2.split("=").mapNotNull { it.toLongOrNull() }
+                val [foundY] = y2.split("=").mapNotNull { it.toLongOrNull() }
                 return Sensor(x, y, foundX, foundY)
             }
         }

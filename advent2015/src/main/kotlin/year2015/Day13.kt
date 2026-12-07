@@ -18,7 +18,7 @@ object Day13 : AdventDay(2015, 13, "Knights of the Dinner Table") {
 
     fun List<String>.score(assignments: List<Assignment>): Long {
         val pairings = (this + setOf(first())).windowed(2)
-        return pairings.sumOf { (a, b) ->
+        return pairings.sumOf { [a, b] ->
             assignments.first { it.personA == a && it.neighbor == b }.happinessChange +
                 assignments.first { it.personA == b && it.neighbor == a }.happinessChange
         }
@@ -39,13 +39,13 @@ object Day13 : AdventDay(2015, 13, "Knights of the Dinner Table") {
 
     override fun part1(input: InputRepresentation): Long = input
         .computeAssignmentsAndPersons()
-        .let { (assignments, persons) ->
+        .let { [assignments, persons] ->
             persons.maxScore(assignments)
         }
 
     override fun part2(input: InputRepresentation): Long = input
         .computeAssignmentsAndPersons()
-        .let { (assignments, persons) ->
+        .let { [assignments, persons] ->
             val myself = "Myself"
             val personsIncludingMyself = persons + myself
             val assignmentsAlsoMyself = assignments + persons.flatMap {

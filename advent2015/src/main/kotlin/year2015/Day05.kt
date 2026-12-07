@@ -27,7 +27,7 @@ object Day05 : AdventDay(2015, 5, "") {
     }
 
     private data object AnyCharRepeatsDirectly : Rule {
-        override fun invoke(word: String): Boolean = word.windowed(2).any { (a, b) -> a == b }
+        override fun invoke(word: String): Boolean = word.windowed(2).any { [a, b] -> a == b }
     }
 
     private data object NoBadStrings : Rule {
@@ -45,7 +45,7 @@ object Day05 : AdventDay(2015, 5, "") {
     }
 
     private data object AnyCharRepeatsDirectlyWithCharBetween : Rule {
-        override fun invoke(word: String): Boolean = word.windowed(3).any { (a, _, b) -> a == b }
+        override fun invoke(word: String): Boolean = word.windowed(3).any { [a, _, b] -> a == b }
     }
 
     override fun part1(input: InputRepresentation): Int = input

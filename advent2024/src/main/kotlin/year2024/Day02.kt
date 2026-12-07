@@ -3,11 +3,11 @@ package year2024
 import adventday.AdventDay
 import adventday.InputRepresentation
 
-fun List<Long>.allIncreasingMax3() = windowed(2).fold(true) { acc, (a, b) ->
+fun List<Long>.allIncreasingMax3() = windowed(2).fold(true) { acc, [a, b] ->
     acc && a < b && b - a <= 3
 }
 
-fun List<Long>.allDecreasingMax3() = windowed(2).fold(true) { acc, (a, b) ->
+fun List<Long>.allDecreasingMax3() = windowed(2).fold(true) { acc, [a, b] ->
     acc && b < a && a - b <= 3
 }
 

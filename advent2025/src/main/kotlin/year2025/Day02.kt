@@ -3,7 +3,7 @@ package year2025
 import adventday.AdventDay
 import adventday.InputRepresentation
 
-private fun String.toLongRange() = split("-").let { (a, b) -> a.toLong()..b.toLong() }
+private fun String.toLongRange() = split("-").let { [a, b] -> a.toLong()..b.toLong() }
 
 private fun String.isRepeatPattern(): Boolean = length / 2 * 2 == length &&
     take(length / 2 ) + take(length / 2) == this

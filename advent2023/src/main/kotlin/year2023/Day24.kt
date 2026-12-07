@@ -31,9 +31,9 @@ object Day24: AdventDay(2023, 24, "Never Tell Me The Odds") {
             if (velocity.x < 0) x <= initialPosition.x else x >= initialPosition.x &&
                 if (velocity.y < 0) y <= initialPosition.y else y >= initialPosition.y
         companion object {
-            fun of(input: String): HailStone = input.split(" @ ").let { (a, b) ->
-                val (x1, y1, z1) = a.split(", ").map { it.trim() }
-                val (x2, y2, z2) = b.split(", ").map { it.trim() }
+            fun of(input: String): HailStone = input.split(" @ ").let { [a, b] ->
+                val [x1, y1, z1] = a.split(", ").map { it.trim() }
+                val [x2, y2, z2] = b.split(", ").map { it.trim() }
                 HailStone(Point3D(x1.toLong(), y1.toLong(), z1.toLong()),
                     Point3D(x2.toLong(), y2.toLong(), z2.toLong()))
             }
@@ -57,8 +57,8 @@ object Day24: AdventDay(2023, 24, "Never Tell Me The Odds") {
     override fun part1(input: InputRepresentation): Int {
         val pairs = input.lines.map { it: String -> HailStone.of(it) }
         val xYRange = 200000000000000.0..400000000000000.0
-        return pairs.allPairs().count { (a, b) ->
-            val (x, y) = a.asLine().intersect(b.asLine()) ?: (0.0 to 0.0)
+        return pairs.allPairs().count { [a, b] ->
+            val [x, y] = a.asLine().intersect(b.asLine()) ?: (0.0 to 0.0)
             x in xYRange && y in xYRange && a.canReach(x, y) && b.canReach(x, y)
         }
     }

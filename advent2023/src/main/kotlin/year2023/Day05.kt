@@ -20,7 +20,7 @@ data class Mapping(
         }
 
         private fun helper(line: String): LongRange {
-            val (_, start, size) = NUMBERS_REGEX.findAll(line).map { it.value.toLong() }.toList()
+            val [_, start, size] = NUMBERS_REGEX.findAll(line).map { it.value.toLong() }.toList()
             return (start until start + size)
         }
 
@@ -73,7 +73,7 @@ object Day05 : AdventDay(2023, 5, "If You Give A Seed A Fertilizer") {
         val seedRanges = NUMBERS_REGEX.findAll(input.lines[0])
             .map { it.value.toLong() }
             .chunked(2)
-            .map { (start, size) -> (start until start + size) }
+            .map { [start, size] -> (start until start + size) }
             .toList()
 
         val mappings = input.asSplitByEmptyLine().drop(1).map(InputRepresentation::text).computeMappings()

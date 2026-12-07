@@ -15,7 +15,7 @@ data class Planet(val position: Point3D, val velocity: Point3D) {
 
     companion object {
         fun parseAll(input: InputRepresentation): List<Planet> = input.lines.map { it: String ->
-            val (x, y, z) = it.toAllLongs().toList()
+            val [x, y, z] = it.toAllLongs().toList()
             Planet(Point3D(x, y, z), Point3D.ORIGIN)
         }
     }

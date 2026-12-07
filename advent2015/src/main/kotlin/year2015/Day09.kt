@@ -16,7 +16,7 @@ object Day09 : AdventDay(2015, 9, "All in a Single Night") {
 
         companion object {
             fun parse(line: String): Connection {
-                val (from, to, distance) = line.split(" = ", " to ")
+                val [from, to, distance] = line.split(" = ", " to ")
                 return Connection(from, to, distance.toInt())
             }
         }
@@ -24,17 +24,17 @@ object Day09 : AdventDay(2015, 9, "All in a Single Night") {
 
     private fun List<String>.distanceWith(connections: List<Connection>): Int =
         windowed(2)
-            .sumOf { (a, b) ->
+            .sumOf { [a, b] ->
                 connections.first { a in it && b in it }.distance
             }
 
     private fun InputRepresentation.toConnectionsAndCities(): Pair<List<Connection>, List<String>> = lines
         .map { Connection.parse(it) }
-        .let { it to it.flatMap { (a, b) -> listOf(a, b) }.distinct() }
+        .let { it to it.flatMap { (from, to) -> listOf(from, to) }.distinct() }
 
     override fun part1(input: InputRepresentation): Int = input
         .toConnectionsAndCities()
-        .let { (connections, cities) ->
+        .let { [connections, cities] ->
             // every way is possible since all cities are connected and only 8 cities in real input so bruteforce
             cities.allOrderings()
                 .minOf {
@@ -44,7 +44,7 @@ object Day09 : AdventDay(2015, 9, "All in a Single Night") {
 
     override fun part2(input: InputRepresentation): Int = input
         .toConnectionsAndCities()
-        .let { (connections, cities) ->
+        .let { [connections, cities] ->
             cities.allOrderings()
                 .maxOf {
                     it.distanceWith(connections)

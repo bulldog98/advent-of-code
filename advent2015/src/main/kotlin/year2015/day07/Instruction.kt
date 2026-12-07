@@ -37,19 +37,19 @@ sealed interface Instruction : (Map<String, UShort>) -> UShort {
 
     companion object {
         fun parse(line: String): Pair<String, Instruction> = line.split(" -> ")
-            .let { (left, right) ->
+            .let { [left, right] ->
                 right to when {
                     left.all { it.isLetterOrDigit() } -> FixedWire(left)
-                    left.contains("AND") -> left.split(" AND ").let { (a, b) ->
+                    left.contains("AND") -> left.split(" AND ").let { [a, b] ->
                         And(a, b)
                     }
-                    left.contains("OR") -> left.split(" OR ").let { (a, b) ->
+                    left.contains("OR") -> left.split(" OR ").let { [a, b] ->
                         Or(a, b)
                     }
-                    left.contains("LSHIFT") -> left.split(" LSHIFT ").let { (a, b) ->
+                    left.contains("LSHIFT") -> left.split(" LSHIFT ").let { [a, b] ->
                         LeftShift(a, b.toInt())
                     }
-                    left.contains("RSHIFT") -> left.split(" RSHIFT ").let { (a, b) ->
+                    left.contains("RSHIFT") -> left.split(" RSHIFT ").let { [a, b] ->
                         RightShift(a, b.toInt())
                     }
                     left.startsWith("NOT ") -> Not(left.drop(4))

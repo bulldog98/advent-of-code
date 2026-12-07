@@ -28,7 +28,7 @@ class Directory(
 }
 
 fun List<String>.computeFolderContent(parent: Node): List<Node> = drop(1).map {
-    val (a, b) = it.split(" ")
+    val [a, b] = it.split(" ")
     when (a) {
         "dir" -> Directory(b, parent)
         else -> File(a.toInt(), b, parent)
@@ -46,7 +46,7 @@ fun String.parseInput(): Directory {
                 cur.children.addAll(children)
             }
             else -> {
-                val (_, dir) = i.first().split(" ")
+                val [_, dir] = i.first().split(" ")
                 cur = when (dir) {
                     ".." -> cur.parent as Directory
                     "/" -> root

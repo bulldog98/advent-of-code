@@ -44,7 +44,7 @@ class Day20 : AdventDay(2022, 20, "Grove Positioning System") {
                 }
 
                 // setup prev and next for every element in the middle
-                list.content.windowed(2).forEach { (a, b) ->
+                list.content.windowed(2).forEach { [a, b] ->
                     a.next = b
                     b.previous = a
                 }

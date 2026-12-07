@@ -4,12 +4,12 @@ import adventday.AdventDay
 import adventday.InputRepresentation
 
 fun parseAssignment(input: String): Pair<IntRange, IntRange> {
-    val (a, b) = input.split(",")
+    val [a, b] = input.split(",")
     return a.parsePair() to b.parsePair()
 }
 
 private fun String.parsePair(): IntRange {
-    val (a, b) = split("-")
+    val [a, b] = split("-")
     return a.toInt()..b.toInt()
 }
 
@@ -28,12 +28,12 @@ infix fun IntRange.overlap(other: IntRange): Boolean =
 
 class Day04 : AdventDay(2022, 4, "Camp Cleanup") {
     override fun part1(input: InputRepresentation) = input.lines.count {
-        val (a, b) = parseAssignment(it)
+        val [a, b] = parseAssignment(it)
         a contains b || b contains a
     }
 
     override fun part2(input: InputRepresentation) = input.lines.count {
-        val (a, b) = parseAssignment(it)
+        val [a, b] = parseAssignment(it)
         a overlap b
     }
 }

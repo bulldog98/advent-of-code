@@ -17,8 +17,8 @@ data class SimulationState(
 
     override operator fun invoke() = copy(
         pairCounts = buildMap {
-            pairCounts.forEach { (pair, count) ->
-                val (firstPair, secondPair) = pair.applyAllRules(sequenceOf(rules.first { it(pair) })).windowed(2)
+            pairCounts.forEach { [pair, count] ->
+                val [firstPair, secondPair] = pair.applyAllRules(sequenceOf(rules.first { it(pair) })).windowed(2)
                 this.compute(firstPair) { _, oldCount ->
                     (oldCount ?: 0L) + count
                 }

@@ -33,7 +33,7 @@ object Day07 : AdventDay(2023, 7, "Camel Cards") {
             }
             .sortedWith(compareBy({ it.type }, { it.cards.asCardTypeValues() }))
             .mapIndexed { i, it -> it to i + 1 }
-            .sumOf { it.first.bid * it.second }
+            .sumOf { (val first, val second) -> first.bid * second }
 
     override fun part2(input: InputRepresentation): Any =
         input
@@ -44,7 +44,7 @@ object Day07 : AdventDay(2023, 7, "Camel Cards") {
             .sortedWith(compareBy({ it.type }, { it.cards.asCardTypeValues(true) }))
             .mapIndexed { i, it -> it to i + 1 }
             .also { it.forEach(::println) }
-            .sumOf { it.first.bid * it.second }
+            .sumOf { (val first, val second) -> first.bid * second }
 }
 
 fun main() = Day07.run()
