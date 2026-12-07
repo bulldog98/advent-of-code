@@ -1,48 +1,13 @@
 package year2026
 
-import NotYetImplemented
 import Point2D
 import adventday.AdventDay
 import adventday.InputRepresentation
-import helper.numbers.toAllLongs
+import year2026.day07.Instruction
+import year2026.day07.InstructionSolver
 
 object Day07 : AdventDay(2026, 7, "Lava Flows") {
     private operator fun Point2D.div(other: Long) = Point2D(x / other, y / other)
-    private sealed interface Instruction {
-        val location: String
-        val dependentOn: List<String>
-        data class Exactly(override val location: String, val position: Point2D) : Instruction {
-            override val dependentOn: List<String> = emptyList()
-        }
-        data class OffsetFrom(override val location: String, val offset: Point2D, val fromLocation: String) : Instruction {
-            override val dependentOn: List<String>
-                get() = listOf(fromLocation)
-        }
-        data class Between(override val location: String, val a: String, val b: String) : Instruction {
-            override val dependentOn: List<String>
-                get() = listOf(a, b)
-        }
-
-        companion object {
-            fun parse(input: String): Instruction =
-                when {
-                " is at " in input -> input.split(" is at ")
-                    .let { (a, b) -> Exactly(
-                        a,
-                        b.split(",")
-                            .let { Point2D(it[0].toLong(), it[1].toLong()) }
-                    ) }
-                " is between " in input -> input.split(" is between ").let { (a, b) ->
-                    b.split(" and ").let { (b, c) -> Between(a, b, c) }
-                }
-                " is " in input -> input.split(" is ").let { (location, rest) ->
-                    val (x, y) = rest.toAllLongs().toList()
-                    OffsetFrom(location, Point2D(x, y), rest.split(" from ")[1])
-                }
-                else -> error("Unknown instruction: $input")
-            }
-        }
-    }
 
     override fun part1(input: InputRepresentation): Point2D {
         val instructions: MutableMap<String, Instruction> = input.lines.map(Instruction.Companion::parse)
@@ -80,8 +45,11 @@ object Day07 : AdventDay(2026, 7, "Lava Flows") {
     override fun part1DisplayModification(part1Output: Any): String =
         (part1Output as? Point2D)?.let { (x, y) -> "$x,$y" } ?: error("Unknown point: $part1Output")
 
-    override fun part2(input: InputRepresentation): Any =
-        NotYetImplemented
+    override fun part2(input: InputRepresentation): Point2D = InstructionSolver(input)
+        .positionOf("X")
+
+    override fun part2DisplayModification(part2Output: Any): String =
+        (part2Output as? Point2D)?.let { (x, y) -> "$x,$y" } ?: error("Unknown point: $part2Output")
 }
 
 fun main() = Day07.run()
