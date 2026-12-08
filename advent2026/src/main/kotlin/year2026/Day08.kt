@@ -9,6 +9,8 @@ object Day08 : AdventDay(2026, 8, "Word Pass") {
         val start: Long,
         val length: Int,
     ) {
+        fun updateStart(updateFn: (Long) -> Long) = copy(start = updateFn(start))
+
         companion object {
             fun parse(input: InputRepresentation): PasswordInfo =
                 input.lines.let { [first, second, third] ->
@@ -40,16 +42,14 @@ object Day08 : AdventDay(2026, 8, "Word Pass") {
         }
     }
 
-    override fun part1(input: InputRepresentation): String {
-        val info = PasswordInfo.parse(input)
-        return info.computePw()
-    }
+    override fun part1(input: InputRepresentation): String = PasswordInfo
+        .parse(input)
+        .computePw()
 
-    override fun part2(input: InputRepresentation): String {
-        val info = PasswordInfo.parse(input)
-        val newStartInfo = info.copy(start = info.start + 100_000_000_000_000)
-        return newStartInfo.computePw()
-    }
+    override fun part2(input: InputRepresentation): String = PasswordInfo
+        .parse(input)
+        .updateStart { it + 100_000_000_000_000 }
+        .computePw()
 }
 
 fun main() = Day08.run()
