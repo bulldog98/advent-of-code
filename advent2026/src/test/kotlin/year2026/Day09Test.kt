@@ -18,4 +18,13 @@ class Day09Test {
         @Test
         fun `larger example`() = assertEquals(1853455L, day.testPart1("larger_example"))
     }
+
+    @Nested
+    inner class Part2 {
+        @Test
+        fun `first example`() = assertEquals(662985L, day.testPart2("first_example"))
+
+        @Test
+        fun `larger example`() = assertEquals(2663193L, day.testPart2("larger_example"))
+    }
 }

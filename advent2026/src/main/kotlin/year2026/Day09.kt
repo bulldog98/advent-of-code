@@ -4,6 +4,7 @@ import NotYetImplemented
 import Point2D
 import adventday.AdventDay
 import adventday.InputRepresentation
+import year2026.day09.Mainboard
 import kotlin.collections.maxOf
 
 object Day09 : AdventDay(2026, 9, "Peaceful Parlor") {
@@ -70,8 +71,11 @@ object Day09 : AdventDay(2026, 9, "Peaceful Parlor") {
         return mainboard.estimatedPrintTime
     }
 
-    override fun part2(input: InputRepresentation): Any =
-        NotYetImplemented
+    override fun part2(input: InputRepresentation): Any {
+        val mainboard = Mainboard(input.lines.toMutableList())
+        mainboard.deduce()
+        return mainboard.cost()
+    }
 }
 
 fun main() = Day09.run()
