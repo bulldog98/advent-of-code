@@ -20,7 +20,7 @@ class InstructionSolver(private val instructions: List<Instruction>) {
         val next = it + instructions.filter { i -> i.location in it || it.any { l -> l in i.dependentOn } }
             .flatMap { i -> i.dependentOn + i.location }
         next.toSet()
-    }.zipWithNext().first { (a, b) -> a == b }
+    }.zipWithNext().first { [a, b] -> a == b }
         .first
 
     fun positionOf(location: String): Point2D = with (KContext()) {
@@ -49,13 +49,13 @@ class InstructionSolver(private val instructions: List<Instruction>) {
                     assert(yVar eq instruction.position.y.toReal())
                 }
                 is Instruction.OffsetFrom -> {
-                    val (xFrom, yFrom) = locations[instruction.fromLocation] ?: error("Unknown instruction: $instruction")
+                    val [xFrom, yFrom] = locations[instruction.fromLocation] ?: error("Unknown instruction: $instruction")
                     assert(xVar eq xFrom + instruction.offset.x)
                     assert(yVar eq yFrom + instruction.offset.y)
                 }
                 is Instruction.Between -> {
-                    val (leftX, leftY) = locations[instruction.left] ?: error("Unknown instruction: $instruction")
-                    val (rightX, rightY) = locations[instruction.right] ?: error("Unknown instruction: $instruction")
+                    val [leftX, leftY] = locations[instruction.left] ?: error("Unknown instruction: $instruction")
+                    val [rightX, rightY] = locations[instruction.right] ?: error("Unknown instruction: $instruction")
                     assert(xVar * 2 eq leftX + rightX)
                     assert(yVar * 2 eq leftY + rightY)
                 }
@@ -65,7 +65,7 @@ class InstructionSolver(private val instructions: List<Instruction>) {
             neededInstructions.forEach { instruction ->
                 solver.addConstrainFor(instruction)
             }
-            val (xVar, yVar) = locations[location] ?: error("Unknown")
+            val [xVar, yVar] = locations[location] ?: error("Unknown")
             solver.check(timeout = 15.seconds).let {
                 require(it == KSolverStatus.SAT) { "$it" }
             }
