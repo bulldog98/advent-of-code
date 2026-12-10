@@ -22,4 +22,7 @@ class Day10Test {
 
     @Test
     fun part1() = assertEquals(48384L, day.testPart1())
+
+    @Test
+    fun part2() = assertEquals(21L*16*34, day.testPart2())
 }
