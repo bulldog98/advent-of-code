@@ -3,6 +3,8 @@ package year2026
 import adventday.AdventDay
 import adventday.InputRepresentation
 import helper.numbers.toAllLongs
+import utils.ranges.LongRangeUnion
+import utils.ranges.size
 
 fun LongRange.lessThan(v: Long): LongRange? {
     if (first >= v) return null
@@ -12,43 +14,6 @@ fun LongRange.lessThan(v: Long): LongRange? {
 fun LongRange.greaterThan(v: Long): LongRange? {
     if (last <= v) return null
     return maxOf(first, v + 1)..last
-}
-
-class LongRangeUnion {
-    private val ranges = mutableListOf<LongRange>()
-
-    fun insert(range: LongRange) {
-        if (range.isEmpty()) return
-
-        var start = range.first
-        var end = range.last
-
-        // find the first range that overlaps or borders the new range
-        var i = 0
-        while (i < ranges.size && isBeforeWithGap(ranges[i].last, start)) {
-            i++
-        }
-
-        val mergeStart = i
-
-        // merge all ranges that can be merged.
-        while (i < ranges.size && overlapsOrTouches(end, ranges[i])) {
-            start = minOf(start, ranges[i].first)
-            end = maxOf(end, ranges[i].last)
-            i++
-        }
-
-        ranges.subList(mergeStart, i).clear()
-        ranges.add(mergeStart, start..end)
-    }
-
-    fun toList(): List<LongRange> = ranges.toList()
-
-    private fun isBeforeWithGap(rangeEnd: Long, newStart: Long): Boolean =
-        rangeEnd < newStart && rangeEnd + 1 < newStart
-
-    private fun overlapsOrTouches(end: Long, range: LongRange): Boolean =
-        range.first <= end || range.first == end + 1
 }
 
 object Day11 : AdventDay(2026, 11, "Sprawling Warehouse") {
@@ -125,7 +90,7 @@ object Day11 : AdventDay(2026, 11, "Sprawling Warehouse") {
     override fun part2DisplayModification(part2Output: Any): Long =
         @Suppress("UNCHECKED_CAST")
         (part2Output as List<LongRange>).fold(0L) { acc, range ->
-            acc + (range.last - range.first + 1)
+            acc + range.size
         }
 }
 

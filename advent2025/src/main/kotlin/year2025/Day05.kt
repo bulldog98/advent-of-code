@@ -4,6 +4,7 @@ import adventday.AdventDay
 import adventday.InputRepresentation
 import helper.pair.mapFirst
 import helper.pair.mapSecond
+import utils.ranges.size
 
 private fun InputRepresentation.toRangesAndIngredients(): Pair<List<LongRange>, List<Long>> = asTwoBlocks()
     .mapFirst {
@@ -15,9 +16,6 @@ private fun InputRepresentation.toRangesAndIngredients(): Pair<List<LongRange>, 
     .mapSecond { line ->
         line.lines.map { it: String -> it.toLong() }
     }
-
-private val LongRange.size: Long
-    get() = last - start + 1
 
 object Day05 : AdventDay(2025, 5, "Cafeteria") {
     override fun part1(input: InputRepresentation): Int {
